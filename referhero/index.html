@@ -76,7 +76,7 @@
     tbody tr.row-main { cursor: pointer; }
     tbody tr.row-main:hover { background: #F4F8FE; }
     .company-name { font-weight: 700; color: #12233F; }
-    .expand-hint { color: #8CA0B8; font-size: 13px; margin-left: 8px; white-space: nowrap; }
+    .expand-hint { color: #5B6B7F; font-size: 13px; margin-left: 8px; white-space: nowrap; }
     .detail-row td { background: #F8FAFD; padding: 18px 20px 20px; }
     .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; }
     .detail-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5B6B7F; display: block; margin-bottom: 4px; }
@@ -90,9 +90,9 @@
     .chip-fresh { background: #E6F9F0; color: #007646; }
     .chip-stale { background: #FFF4E0; color: #9A6206; }
     .chip-history { background: #EEF2F8; color: #5B6B7F; }
-    .location-pill { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .76rem; font-weight: 550; background: #EBF3FE; color: #1D6FE0; white-space: nowrap; margin: 1px 2px; }
+    .location-pill { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .76rem; font-weight: 550; background: #EBF3FE; color: #1558B0; white-space: nowrap; margin: 1px 2px; }
     .updated { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #5B6B7F; white-space: nowrap; }
-    tr.is-history .company-name, tr.is-history td { color: #7A8AA0; }
+    tr.is-history .company-name, tr.is-history td { color: #5B6B7F; }
     /* ── Mobile cards ── */
     .cards { display: none; max-width: 1100px; margin: 14px auto 0; padding: 0 1rem; }
     .card { background: #fff; border: 1px solid #E6ECF5; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,32,64,.04); }
@@ -115,11 +115,20 @@
     .footer-note { text-align: center; color: #8CA0B8; font-size: 13px; }
     @media (max-width: 820px) {
       .hero h1 { font-size: 24px; }
-      .hero-inner { padding: 20px 1.1rem 18px; }
-      .table-wrap { display: none; }
+      .hero-inner { padding: 18px 1.1rem 16px; }
+      .hero-sub { font-size: 14px; }
+      .proof { gap: 6px 18px; margin-top: 14px; padding-top: 12px; }
+      .proof b { font-size: 18px; }
+      .proof .mono-sm { display: none; }
+      .table-wrap { display: none !important; }
       .cards { display: block; }
-      .toolbar { top: 48px; }
+      .toolbar { position: static; }
       select.filter-select { flex: 1 1 140px; }
+      .site-header-inner { gap: .9rem; padding: .65rem 1rem; }
+      .site-brand { font-size: .98rem; }
+      .site-nav { gap: .85rem; }
+      .site-nav a { font-size: .86rem; }
+      .site-nav a.nav-support { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
@@ -142,7 +151,7 @@
         <a href="/zh/projects/">專案</a>
         <a href="/zh/about/">關於</a>
         <a href="/referhero/" class="current">內推網絡</a>
-        <a href="/zh/support/">贊助</a>
+        <a href="/zh/support/" class="nav-support">贊助</a>
       </nav>
     </div>
   </header>
@@ -289,7 +298,11 @@
             obj._search = [obj.company, obj.location, obj.requirements, obj.notes].join(' ').toLowerCase();
             return obj;
           })
-          .sort((a, b) => (b._date.getTime() || 0) - (a._date.getTime() || 0));
+          .sort((a, b) => {
+            const rank = r => (r._status.key === 'yes' ? 0 : r._status.key === 'unknown' ? 1 : 2);
+            const tier = r => (r._fresh.key === 'fresh' ? 0 : r._fresh.key === 'stale' ? 1 : 2);
+            return rank(a) - rank(b) || tier(a) - tier(b) || (b._date.getTime() || 0) - (a._date.getTime() || 0);
+          });
         init();
       },
       error: function () { showError(); }
@@ -329,8 +342,9 @@
       compContainer.style.display = 'flex';
 
       const regionDefinitions = [
-        { label: '🇺🇸 美國', filter: '美國|usa|sjc|mtv|sea|ny' },
-        { label: '🌏 亞太', filter: '亞太|taiwan|hk|china|台灣|taipei|hsinchu' },
+        { label: '🌐 全球', filter: '__global__' },
+        { label: '🇺🇸 美國', filter: '美國|usa|united states|new york|seattle|bay area|矽谷' },
+        { label: '🌏 亞太', filter: '亞太|taiwan|hong kong|china|台灣|taipei|hsinchu|香港|中國' },
         { label: '🇪🇺 歐洲', filter: '歐洲|europe|netherlands|germany|荷蘭|德國|berlin|amsterdam' },
         { label: '🇨🇦 加拿大', filter: '加拿大|canada|vancouver|toronto' },
         { label: '🇯🇵 日本', filter: '日本|japan|tokyo' },
@@ -354,8 +368,14 @@
       locContainer.style.display = 'flex';
     }
 
+    function isGlobal(row) {
+      const loc = (row.location || '').toLowerCase();
+      return loc.includes('全球') || loc.includes('global') || loc.includes('worldwide') || loc.includes('anywhere');
+    }
     function matchLocation(row, filter) {
       if (!filter) return true;
+      if (filter === '__global__') return isGlobal(row);
+      if (isGlobal(row)) return true; // 全球志願者能內推每個地區
       const keywords = filter.split('|').map(k => k.toLowerCase());
       return row.location && keywords.some(kw => row.location.toLowerCase().includes(kw));
     }
@@ -399,7 +419,7 @@
         if (state.status && row._status.key !== state.status) return false;
         if (state.fresh && row._fresh.key !== state.fresh) return false;
         if (!matchLocation(row, state.location)) return false;
-        if (state.company && !row.company.includes(state.company)) return false;
+        if (state.company && (row.company || '').split(/[\s\/,]+/)[0] !== state.company) return false;
         return true;
       });
       visibleCount = PAGE_SIZE;
@@ -422,10 +442,10 @@
       const hasFilter = state.query || state.status || state.fresh || state.location || state.company;
       document.getElementById('result-line').style.display = 'flex';
       document.getElementById('result-count').innerHTML =
-        `找到 <b>${filteredData.length}</b> 位志願者（依最後更新排序，新到舊）`;
+        `找到 <b>${filteredData.length}</b> 位志願者（持續招人＋近期更新優先）`;
       document.getElementById('clear-all').style.display = hasFilter ? 'inline-block' : 'none';
       document.getElementById('empty').style.display = filteredData.length ? 'none' : 'block';
-      document.getElementById('table-wrap').style.display = filteredData.length ? 'block' : 'none';
+      document.getElementById('table-wrap').style.display = filteredData.length ? '' : 'none';
 
       document.getElementById('table-body').innerHTML = visible.map((row, i) => `
         <tr class="row-main ${row._fresh.key === 'history' ? 'is-history' : ''}" data-idx="${i}" tabindex="0" aria-expanded="false">

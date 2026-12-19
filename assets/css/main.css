@@ -799,6 +799,9 @@ button:focus-visible {
 .home-subscribe { margin-top: 52px; background: linear-gradient(120deg, #12233F, #1B3A6B); border-radius: 20px; padding: 34px; color: #fff; }
 .home-subscribe h3 { font-size: 23px; margin: 0; }
 .home-subscribe p { color: #C7D5EA; font-size: 15px; line-height: 1.65; margin-top: 8px; max-width: 560px; }
+.home-subscribe .formkit-form { margin-top: 18px; max-width: 560px; }
+.home-subscribe-alt { font-size: 13.5px !important; margin-top: 16px !important; }
+.home-subscribe-alt a { color: #F5C04E; text-decoration: underline; text-underline-offset: 3px; }
 .home-connect { margin-top: 40px; font-size: 14.5px; color: var(--text-muted); }
 .home-connect a { color: #42546E; text-decoration: none; margin-right: 20px; font-weight: 550; }
 .home-connect a:hover { color: #1D6FE0; }

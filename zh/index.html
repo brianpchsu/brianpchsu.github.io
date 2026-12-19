@@ -4,100 +4,74 @@ title: 首頁
 lang: zh
 ---
 
-<div class="container">
-    <section class="hero">
-        <img src="/assets/profile_pic.jpg" alt="Brian Hsu" class="hero-avatar">
-        <h1>Brian Hsu</h1>
-        <p class="subtitle">Staff Software Engineer · 終身學習者 </p>
-    </section>
+<div class="container home">
+    <p class="home-mono"><span class="home-dot">●</span> brianhsu.dev — staff engineer · silicon valley · <span class="home-gold">writing since 2013</span></p>
+    <h1 class="home-h1">半路出家，一路做到<span class="home-hl">矽谷 Staff 工程師</span>。</h1>
+    <p class="home-sub">寫 AI 工程、職涯成長與社群建造，給不是 CS 本科出身、還在往上走的人。118 篇中英長文，全部公開，慢慢讀。</p>
+    <div class="home-btns">
+        <a class="home-btn home-btn-primary" href="#start-here">從這裡開始讀</a>
+        <a class="home-btn home-btn-warm" href="/referhero/">加入內推網絡</a>
+        <a class="home-btn home-btn-ghost" href="#projects">我的專案 →</a>
+    </div>
+    <div class="home-proof">
+        <div><b>120K</b><span>Facebook 讀者</span><span class="home-mono-sm">半路工程師在矽谷</span></div>
+        <div><b>400+</b><span>內推網絡成員</span><span class="home-mono-sm">community project</span></div>
+        <div><b>82,000+</b><span>玩具社群回報</span><span class="home-mono-sm">20,000+ stores</span></div>
+        <div><b>118</b><span>篇中英長文</span><span class="home-mono-sm">2013 → 2026</span></div>
+    </div>
 
-    <hr class="divider">
+    <h2 class="home-h2" id="start-here">從這裡開始</h2>
+    <div class="home-cards">
+        <a class="home-card" href="/zh/blog/impostor-syndrome/">
+            <div class="home-thumb home-thumb-navy"><span class="home-tag">職涯</span></div>
+            <div class="home-card-body"><h3>冒牌者症候群</h3><p>累計閱讀破 20 萬。覺得自己是騙子，不代表你真的是。</p><div class="home-meta">2018 · ★ 精選</div></div>
+        </a>
+        <a class="home-card" href="/zh/blog/engineering-managers-return-to-ic/">
+            <div class="home-thumb home-thumb-gold"><span class="home-tag">職涯</span></div>
+            <div class="home-card-body"><h3>從工程經理回到 IC</h3><p>帶團隊教會我的事，和我為什麼選擇回來自己做。</p><div class="home-meta">2026 · ★ 精選</div></div>
+        </a>
+        <a class="home-card" href="/zh/blog/job-hunting-guide/">
+            <div class="home-thumb home-thumb-teal"><span class="home-tag">指南</span></div>
+            <div class="home-card-body"><h3>在美國找工作：完整指南</h3><p>16 篇面試、offer、談判與簽證，整理成一條路。</p><div class="home-meta">series hub · 16 essays</div></div>
+        </a>
+    </div>
 
-    <!-- About -->
-    <section class="section" id="about">
-        <h2>關於我</h2>
-        <p>
-            你好！我是 Brian Hsu，目前在矽谷科技公司擔任 Staff Software
-            Engineer。我的科技之路並非從 CS
-            本科開始——正是這段半路出家的歷程，讓我對跨領域轉職的挑戰有了深刻的切身體會，也形塑了我在做技術決策與協作時更具韌性與同理心的視角。我熱衷於把自己踩過的坑與累積的觀察，化為對他人有價值的資源：透過<a
-                href="https://www.facebook.com/PivotSoftwareEngineer/" target="_blank"
-                rel="noopener noreferrer">半路工程師在矽谷</a>，我持續記錄矽谷職場的第一手洞察；而我發起的<a href="/referhero/">歹晚郎內推互助網絡</a>，集結超過 400
-            位海外台灣人，致力於幫助更多優秀人才獲得更好的求職與被看見的機會，找到屬於自己的位置。
-        </p>
-    </section>
+    <h2 class="home-h2" id="projects">正在做的事</h2>
+    <div class="home-proj">
+        <a class="home-card" href="/referhero/">
+            <div class="home-card-body"><span class="home-icon">🤝</span><h3>歹晚郎內推互助網絡</h3><p>400+ 位海外台灣專業人士，互相幫忙被看見、拿到機會。</p><div class="home-meta">founder · community project</div></div>
+        </a>
+        <a class="home-card" href="https://happytoyscout.com" target="_blank" rel="noopener noreferrer">
+            <div class="home-card-body"><span class="home-icon">🧸</span><h3>Happy Toy Scout</h3><p>找你附近的麥當勞與 Burger King 玩具。82,000+ 回報、20,000+ 門市，社群即時更新。</p><div class="home-meta">builder · live</div></div>
+        </a>
+    </div>
 
-    <!-- Explore More -->
-    <section class="section" id="explore">
-        <h2>探索更多</h2>
-        <div class="link-buttons">
-            <a href="/referhero/" class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-                歹晚郎內推互助網絡
-            </a>
-            <a href="/zh/blog/" class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-                部落格
-            </a>
+    <h2 class="home-h2">最新文章</h2>
+    <ul class="home-latest">
+        {% assign zh_posts = site.posts | where: "lang", "zh" %}
+        {% for post in zh_posts limit: 5 %}
+        <li><a href="{{ post.url }}">{{ post.title }}</a><time>{{ post.date | date: "%Y-%m-%d" }}</time></li>
+        {% endfor %}
+    </ul>
+    <p class="home-more"><a href="/zh/blog/">全部 59 篇 →</a></p>
+
+    <div class="home-subscribe">
+        <h3>有新長文時，第一時間知道</h3>
+        <p>Email 訂閱準備中。在那之前，先用 RSS 或 Facebook 追蹤新文章——已經有 120K 讀者在那裡。</p>
+        <div class="home-btns">
+            <a class="home-btn home-btn-warm" href="/zh/feed.xml">RSS 訂閱</a>
+            <a class="home-btn home-btn-outline" href="https://www.facebook.com/PivotSoftwareEngineer/" target="_blank" rel="noopener noreferrer">Facebook 追蹤</a>
         </div>
-    </section>
+    </div>
 
-    <!-- Connect With Me -->
-    <section class="section" id="connect">
-        <h2>與我連結</h2>
-        <div class="link-buttons">
-            <a href="https://linkedin.com/in/brianpchsu" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                </svg>
-                LinkedIn
-            </a>
-            <a href="https://www.facebook.com/PivotSoftwareEngineer/" target="_blank" rel="noopener noreferrer"
-                class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                </svg>
-                Facebook
-            </a>
-            <a href="https://www.instagram.com/pivotsofteng/" target="_blank" rel="noopener noreferrer"
-                class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-                Instagram
-            </a>
-            <a href="https://www.threads.com/@pivotsofteng" target="_blank" rel="noopener noreferrer"
-                class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94" />
-                </svg>
-                Threads
-            </a>
-            <a href="https://x.com/brianhsu4ai" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                    fill="currentColor">
-                    <path
-                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                X
-            </a>
-        </div>
-    </section>
+    <p class="home-connect">其他地方：
+        <a href="https://linkedin.com/in/brianpchsu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/brianpchsu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.facebook.com/PivotSoftwareEngineer/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/pivotsofteng/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.threads.com/@pivotsofteng" target="_blank" rel="noopener noreferrer">Threads</a>
+        <a href="https://x.com/brianhsu4ai" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="/zh/feed.xml">RSS</a>
+    </p>
+    <p class="home-disclaimer">這裡的觀點是我個人的，不代表我的雇主。中英文版本以同樣標準編輯。</p>
 </div>

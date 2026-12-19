@@ -4,105 +4,74 @@ title: Home
 lang: en
 ---
 
-<div class="container">
-    <section class="hero">
-        <img src="/assets/profile_pic.jpg" alt="Brian Hsu" class="hero-avatar">
-        <h1>Brian Hsu</h1>
-        <p class="subtitle">Staff Software Engineer · Lifelong Learner · 終身學習者 </p>
-    </section>
+<div class="container home">
+    <p class="home-mono"><span class="home-dot">●</span> brianhsu.dev — staff engineer · silicon valley · <span class="home-gold">writing since 2013</span></p>
+    <h1 class="home-h1">A non-traditional path to <span class="home-hl">Staff engineer in Silicon Valley</span>.</h1>
+    <p class="home-sub">Writing about AI engineering, career growth, and building communities — for people who didn't start in a CS classroom and are still climbing. 118 essays, English and Chinese.</p>
+    <div class="home-btns">
+        <a class="home-btn home-btn-primary" href="#start-here">Start reading</a>
+        <a class="home-btn home-btn-warm" href="/referhero/">Join the referral network</a>
+        <a class="home-btn home-btn-ghost" href="#projects">My projects →</a>
+    </div>
+    <div class="home-proof">
+        <div><b>120K</b><span>Facebook readers</span><span class="home-mono-sm">半路工程師在矽谷</span></div>
+        <div><b>400+</b><span>referral network</span><span class="home-mono-sm">community project</span></div>
+        <div><b>82,000+</b><span>community toy reports</span><span class="home-mono-sm">20,000+ stores</span></div>
+        <div><b>118</b><span>essays, EN + 中文</span><span class="home-mono-sm">2013 → 2026</span></div>
+    </div>
 
-    <hr class="divider">
+    <h2 class="home-h2" id="start-here">Start here</h2>
+    <div class="home-cards">
+        <a class="home-card" href="/blog/impostor-syndrome/">
+            <div class="home-thumb home-thumb-navy"><span class="home-tag">Career</span></div>
+            <div class="home-card-body"><h3>Impostor Syndrome</h3><p>Cumulative reads past 200,000. Feeling like a fraud doesn't make you one.</p><div class="home-meta">2018 · ★ featured</div></div>
+        </a>
+        <a class="home-card" href="/blog/engineering-managers-return-to-ic/">
+            <div class="home-thumb home-thumb-gold"><span class="home-tag">Career</span></div>
+            <div class="home-card-body"><h3>From Engineering Manager Back to IC</h3><p>What leading a team taught me, and why I chose to build again.</p><div class="home-meta">2026 · ★ featured</div></div>
+        </a>
+        <a class="home-card" href="/blog/job-hunting-guide/">
+            <div class="home-thumb home-thumb-teal"><span class="home-tag">Guide</span></div>
+            <div class="home-card-body"><h3>Job Hunting in America: The Complete Guide</h3><p>16 essays on interviews, offers, negotiation, and visas, as one path.</p><div class="home-meta">series hub · 16 essays</div></div>
+        </a>
+    </div>
 
-    <!-- About -->
-    <section class="section" id="about">
-        <h2>About Me</h2>
-        <p>
-            Hi! I'm Brian Hsu — a Staff Software Engineer at a tech company in Silicon Valley, with a story that
-            didn't start in a
-            computer science classroom. My non-traditional pivot into tech has given me a firsthand understanding of
-            what it takes to navigate career transitions, build software at scale, and lead with empathy. That journey
-            also sparked a passion for community building: I run <a
-                href="https://www.facebook.com/PivotSoftwareEngineer/" target="_blank" rel="noopener noreferrer">Pivot
-                Software Engineer in Silicon Valley</a>, where I share raw, first-hand career observations, and
-            founded <a href="/referhero/">Taiwanese Referral Network</a> — a referral network uniting over 400 overseas
-            Taiwanese
-            professionals to help talented people get better opportunities to apply, be seen, and find where they
-            belong in the global tech industry.
-        </p>
-    </section>
+    <h2 class="home-h2" id="projects">What I'm building</h2>
+    <div class="home-proj">
+        <a class="home-card" href="/referhero/">
+            <div class="home-card-body"><span class="home-icon">🤝</span><h3>Taiwanese Referral Network</h3><p>400+ overseas Taiwanese professionals helping each other get seen and get hired.</p><div class="home-meta">founder · community project</div></div>
+        </a>
+        <a class="home-card" href="https://happytoyscout.com" target="_blank" rel="noopener noreferrer">
+            <div class="home-card-body"><span class="home-icon">🧸</span><h3>Happy Toy Scout</h3><p>Find Happy Meal and Burger King toys near you. 82,000+ reports across 20,000+ stores, updated by the community.</p><div class="home-meta">builder · live</div></div>
+        </a>
+    </div>
 
-    <!-- Explore More -->
-    <section class="section" id="explore">
-        <h2>Explore More</h2>
-        <div class="link-buttons">
-            <a href="/referhero/" class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-                Taiwanese Referral Network
-            </a>
-            <a href="/blog/" class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-                Blog
-            </a>
+    <h2 class="home-h2">Latest writing</h2>
+    <ul class="home-latest">
+        {% assign en_posts = site.posts | where: "lang", "en" %}
+        {% for post in en_posts limit: 5 %}
+        <li><a href="{{ post.url }}">{{ post.title }}</a><time>{{ post.date | date: "%Y-%m-%d" }}</time></li>
+        {% endfor %}
+    </ul>
+    <p class="home-more"><a href="/blog/">All 59 essays →</a></p>
+
+    <div class="home-subscribe">
+        <h3>New essays, in your inbox</h3>
+        <p>Email signup is on its way. Until then, follow new essays via RSS or on Facebook — 120K readers already do.</p>
+        <div class="home-btns">
+            <a class="home-btn home-btn-warm" href="/feed.xml">Subscribe via RSS</a>
+            <a class="home-btn home-btn-outline" href="https://www.facebook.com/PivotSoftwareEngineer/" target="_blank" rel="noopener noreferrer">Follow on Facebook</a>
         </div>
-    </section>
+    </div>
 
-    <!-- Connect With Me -->
-    <section class="section" id="connect">
-        <h2>Connect With Me</h2>
-        <div class="link-buttons">
-            <a href="https://linkedin.com/in/brianpchsu" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                </svg>
-                LinkedIn
-            </a>
-            <a href="https://www.facebook.com/PivotSoftwareEngineer/" target="_blank" rel="noopener noreferrer"
-                class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                </svg>
-                Facebook
-            </a>
-            <a href="https://www.instagram.com/pivotsofteng/" target="_blank" rel="noopener noreferrer"
-                class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-                Instagram
-            </a>
-            <a href="https://www.threads.com/@pivotsofteng" target="_blank" rel="noopener noreferrer"
-                class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94" />
-                </svg>
-                Threads
-            </a>
-            <a href="https://x.com/brianhsu4ai" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                    fill="currentColor">
-                    <path
-                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                X
-            </a>
-        </div>
-    </section>
+    <p class="home-connect">Elsewhere:
+        <a href="https://linkedin.com/in/brianpchsu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/brianpchsu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.facebook.com/PivotSoftwareEngineer/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/pivotsofteng/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.threads.com/@pivotsofteng" target="_blank" rel="noopener noreferrer">Threads</a>
+        <a href="https://x.com/brianhsu4ai" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="/feed.xml">RSS</a>
+    </p>
+    <p class="home-disclaimer">Views here are my own and don't represent my employer. English and Chinese versions are edited to the same standard.</p>
 </div>

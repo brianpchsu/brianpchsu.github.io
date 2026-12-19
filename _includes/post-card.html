@@ -3,10 +3,9 @@
 <a href="{{ p.url }}" class="blog-card{% if p.featured %} blog-card-featured{% endif %}">
     <span class="blog-card-title">{{ p.title }}</span>
     <span class="post-meta">
-        <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%B %d, %Y" }}</time>
+        <time datetime="{{ p.date | date_to_xmlschema }}">{% if card_lang == "zh" %}{{ p.date | date: "%Y 年 %-m 月 %-d 日" }}{% else %}{{ p.date | date: "%B %d, %Y" }}{% endif %}</time>
         {% if p.featured %}<span class="tag-chip">{% if card_lang == "zh" %}★ 精選{% else %}★ Featured{% endif %}</span>{% endif %}
-        {% assign read_chars = p.content | strip_html | size %}
-        {% assign read_min = read_chars | divided_by: 500 %}
+        {% if card_lang == "zh" %}{% assign read_min = p.content | strip_html | size | divided_by: 350 %}{% else %}{% assign read_min = p.content | strip_html | number_of_words | divided_by: 200 %}{% endif %}
         {% if read_min < 1 %}{% assign read_min = 1 %}{% endif %}
         <span>· {% if card_lang == "zh" %}約 {{ read_min }} 分鐘{% else %}{{ read_min }} min read{% endif %}</span>
         {% if p.topics %}

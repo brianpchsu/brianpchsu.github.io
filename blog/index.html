@@ -8,6 +8,14 @@ lang: en
     <h1 class="blog-page-title">Blog</h1>
     <p class="blog-index-intro">Posts from 2013–2022 are being restored here from my old blog; from 2022 to 2026 I wrote mainly on Facebook and in community spaces, and the best of that writing is moving here too.</p>
 
+    <div class="index-toolbar">
+        <label class="index-search"><span aria-hidden="true">🔍</span><input id="index-search" type="search" placeholder="Search essay titles…" aria-label="Search essay titles"></label>
+        <div class="index-pills" id="index-pills">
+            <button class="index-pill active" data-topic="" aria-pressed="true">All</button>
+            {% for topic in site.data.topics %}<button class="index-pill" data-topic="{{ topic[0] }}" aria-pressed="false">{{ topic[1].en }}</button>{% endfor %}
+        </div>
+        <p class="index-count" id="index-count"></p>
+    </div>
     {% assign posts = site.posts | where: "lang", "en" %}
     {% if posts.size > 0 %}
     {% for post in posts %}
@@ -17,3 +25,32 @@ lang: en
     <p class="empty-note">No posts yet — coming soon. 🚀</p>
     {% endif %}
 </div>
+    <script>
+    (function () {
+      var q = '', topic = '';
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-card'));
+      var count = document.getElementById('index-count');
+      function apply() {
+        var n = 0;
+        cards.forEach(function (c) {
+          var ok = (!q || c.dataset.title.indexOf(q) !== -1) &&
+                   (!topic || (' ' + c.dataset.topics + ' ').indexOf(' ' + topic + ' ') !== -1);
+          c.style.display = ok ? '' : 'none';
+          if (ok) n++;
+        });
+        count.textContent = (q || topic) ? (document.documentElement.lang === 'zh-Hant' || location.pathname.indexOf('/zh/') === 0 ? '找到 ' + n + ' 篇' : n + ' essays') : '';
+      }
+      var input = document.getElementById('index-search'), timer;
+      input.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { q = input.value.trim().toLowerCase(); apply(); }, 150);
+      });
+      document.querySelectorAll('.index-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.index-pill').forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+          topic = btn.dataset.topic; apply();
+        });
+      });
+    })();
+    </script>

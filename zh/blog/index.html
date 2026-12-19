@@ -8,6 +8,14 @@ lang: zh
     <h1 class="blog-page-title">部落格</h1>
     <p class="blog-index-intro">2013–2022 年的文章陸續從舊部落格搬回這裡；2022–2026 年我主要在 Facebook 粉專與社群寫作，代表作也逐步收進這個站。</p>
 
+    <div class="index-toolbar">
+        <label class="index-search"><span aria-hidden="true">🔍</span><input id="index-search" type="search" placeholder="搜尋文章標題…" aria-label="搜尋文章標題"></label>
+        <div class="index-pills" id="index-pills">
+            <button class="index-pill active" data-topic="" aria-pressed="true">全部</button>
+            {% for topic in site.data.topics %}<button class="index-pill" data-topic="{{ topic[0] }}" aria-pressed="false">{{ topic[1].zh }}</button>{% endfor %}
+        </div>
+        <p class="index-count" id="index-count"></p>
+    </div>
     {% assign posts = site.posts | where: "lang", "zh" %}
     {% if posts.size > 0 %}
     {% for post in posts %}
@@ -17,3 +25,32 @@ lang: zh
     <p class="empty-note">尚未發布任何文章，敬請期待！🚀</p>
     {% endif %}
 </div>
+    <script>
+    (function () {
+      var q = '', topic = '';
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-card'));
+      var count = document.getElementById('index-count');
+      function apply() {
+        var n = 0;
+        cards.forEach(function (c) {
+          var ok = (!q || c.dataset.title.indexOf(q) !== -1) &&
+                   (!topic || (' ' + c.dataset.topics + ' ').indexOf(' ' + topic + ' ') !== -1);
+          c.style.display = ok ? '' : 'none';
+          if (ok) n++;
+        });
+        count.textContent = (q || topic) ? (document.documentElement.lang === 'zh-Hant' || location.pathname.indexOf('/zh/') === 0 ? '找到 ' + n + ' 篇' : n + ' essays') : '';
+      }
+      var input = document.getElementById('index-search'), timer;
+      input.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { q = input.value.trim().toLowerCase(); apply(); }, 150);
+      });
+      document.querySelectorAll('.index-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.index-pill').forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+          topic = btn.dataset.topic; apply();
+        });
+      });
+    })();
+    </script>

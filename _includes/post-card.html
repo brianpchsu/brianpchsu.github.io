@@ -1,6 +1,6 @@
 {% assign p = include.post %}
 {% assign card_lang = p.lang | default: "en" %}
-<a href="{{ p.url }}" class="blog-card{% if p.featured %} blog-card-featured{% endif %}">
+<a href="{{ p.url }}" class="blog-card{% if p.featured %} blog-card-featured{% endif %}" data-title="{{ p.title | downcase | escape }}" data-topics="{{ p.topics | join: ' ' }}">
     <span class="blog-card-title">{{ p.title }}</span>
     <span class="post-meta">
         <time datetime="{{ p.date | date_to_xmlschema }}">{% if card_lang == "zh" %}{{ p.date | date: "%Y 年 %-m 月 %-d 日" }}{% else %}{{ p.date | date: "%B %d, %Y" }}{% endif %}</time>

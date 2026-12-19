@@ -813,3 +813,21 @@ button:focus-visible {
 .page-prose ul { margin-top: 12px; padding-left: 22px; }
 .page-prose li { margin-top: 8px; }
 .page-prose a { color: #1D6FE0; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Article end module + index toolbar (2026-12-19) ── */
+.related-posts { margin-top: 40px; }
+.related-posts h2 { font-size: 20px; margin-bottom: 14px; }
+.post-subscribe { margin-top: 36px; background: linear-gradient(120deg, #12233F, #1B3A6B); color: #fff; border-radius: 18px; padding: 28px; }
+.post-subscribe h2 { font-size: 21px; margin-bottom: 8px; }
+.post-subscribe p { color: #C7D5EA; font-size: 15px; line-height: 1.7; }
+.post-subscribe .formkit-form { margin-top: 16px; max-width: 520px; }
+.post-disclaimer { margin-top: 22px; font-size: 13px; color: #5B6B7F; }
+.index-toolbar { margin: 22px 0 8px; }
+.index-search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #D7E1EF; border-radius: 14px; padding: 0 16px; max-width: 560px; }
+.index-search:focus-within { border-color: #1D6FE0; box-shadow: 0 0 0 3px rgba(29,111,224,.15); }
+.index-search input { flex: 1; border: none; outline: none; font-size: 16px; padding: 13px 0; font-family: inherit; background: transparent; min-width: 0; }
+.index-pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 12px; }
+.index-pill { padding: .42rem .95rem; min-height: 36px; border-radius: 20px; border: 1px solid #D7E1EF; background: #fff; color: #42546E; font-size: .85rem; font-family: inherit; cursor: pointer; }
+.index-pill:hover { border-color: #1D6FE0; color: #12233F; }
+.index-pill.active { background: #12233F; border-color: #12233F; color: #fff; }
+.index-count { margin-top: 10px; font-size: 14px; color: #5B6B7F; min-height: 20px; }

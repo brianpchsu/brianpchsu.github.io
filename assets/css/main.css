@@ -807,3 +807,9 @@ button:focus-visible {
 .home-connect a:hover { color: #1D6FE0; }
 .home-disclaimer { margin-top: 26px; padding-top: 18px; border-top: 1px solid #EDF1F7; font-size: 13px; color: var(--text-muted); line-height: 1.65; }
 @media (max-width: 640px) { .home-h1 { font-size: 33px; } .home-subscribe { padding: 26px 22px; } }
+
+.page-prose { margin-top: 28px; max-width: 680px; font-size: 16.5px; line-height: 1.8; color: #24344D; }
+.page-prose p { margin-top: 14px; }
+.page-prose ul { margin-top: 12px; padding-left: 22px; }
+.page-prose li { margin-top: 8px; }
+.page-prose a { color: #1D6FE0; text-decoration: underline; text-underline-offset: 3px; }

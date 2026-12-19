@@ -4,610 +4,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>歹晚郎內推互助網絡</title>
-  <meta name="description" content="台灣海外工作者內推互助平台，提供超過 300 家公司的內推資訊，幫助你找到理想的海外工作機會。">
+  <title>歹晚郎內推互助網絡 ReferHero</title>
+  <meta name="description" content="2020 年創立的海外台灣人內推互助網絡：426 位志願者、302 家公司、遍布 8 個地區，願意幫你內推。找內推，或加入成為幫忙的人。">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
   <meta name="referrer" content="no-referrer-when-downgrade">
-  <meta property="og:title" content="歹晚郎內推互助網絡">
-  <meta property="og:description" content="台灣海外工作者內推互助平台，提供超過 300 家公司的內推資訊，幫助你找到理想的海外工作機會。">
+  <meta property="og:title" content="歹晚郎內推互助網絡 ReferHero">
+  <meta property="og:description" content="426 位海外台灣人、302 家公司、8 個地區。找內推，或加入成為幫忙的人。">
   <meta property="og:url" content="https://brianhsu.dev/referhero/">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
-    rel="stylesheet">
-  <!-- PapaParse -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"
     integrity="sha384-D/t0ZMqQW31H3az8ktEiNb39wyKnS82iFY52QPACM+IjKW3jDUhyIgh2PApRqJZs"
     crossorigin="anonymous"></script>
-  <!-- Tabulator CSS & JS -->
-  <link href="https://unpkg.com/tabulator-tables@6.3.1/dist/css/tabulator_simple.min.css" rel="stylesheet"
-    integrity="sha384-V4N7xA98XpwXEziukVT23ibnUCmr8LbIxUQpT4PSUD3yp1TgQyMvrAAelVOuO0C0" crossorigin="anonymous">
-  <script src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"
-    integrity="sha384-SKSq3cuuVWdfrjtLz9wNlqE0bMc903yMS5zGnFtwvfddplgxa1hywtiLyw1CbSHO"
-    crossorigin="anonymous"></script>
   <style>
-    /* ── Reset & Base ─────────────────────────── */
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-      background: #F7F9FB;
-      color: #212121;
-      min-height: 100vh;
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: #F7F9FC; color: #12233F; line-height: 1.6; min-height: 100vh;
     }
-
-    /* ── Hero Section ─────────────────────────── */
-    .hero {
-      text-align: center;
-      padding: 12px 1.5rem 12px;
-      background: #fff;
-      border-bottom: 1px solid #E8ECF0;
-      animation: heroFadeIn 0.8s ease-out;
+    a { color: #1D6FE0; }
+    /* ── Site header (mirrors brianhsu.dev) ── */
+    .site-header { width: 100%; background: rgba(255,255,255,.92); border-bottom: 1px solid #E6ECF5; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+    .site-header-inner { max-width: 1100px; margin: 0 auto; padding: .7rem 1.25rem; display: flex; align-items: center; gap: 1.5rem; overflow-x: auto; }
+    .site-brand { font-weight: 700; font-size: 1.05rem; color: #12233F; white-space: nowrap; text-decoration: none; }
+    .site-nav { display: flex; gap: 1.1rem; margin-left: auto; }
+    .site-nav a { color: #42546E; font-size: .92rem; font-weight: 500; white-space: nowrap; text-decoration: none; }
+    .site-nav a:hover, .site-nav a.current { color: #1D6FE0; }
+    /* ── Hero ── */
+    .hero { background: linear-gradient(120deg, #12233F, #1B3A6B); color: #fff; }
+    .hero-inner { max-width: 1100px; margin: 0 auto; padding: 44px 1.25rem 38px; }
+    .hero-mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #C7D5EA; letter-spacing: .02em; }
+    .hero-mono .dot { color: #F5C04E; }
+    .hero h1 { font-size: 38px; line-height: 1.25; margin-top: 14px; font-weight: 800; }
+    .hero-sub { color: #C7D5EA; font-size: 16.5px; line-height: 1.75; margin-top: 14px; max-width: 680px; }
+    .hero-btns { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 12px; font-weight: 700; font-size: 15.5px; text-decoration: none; }
+    .btn-warm { background: linear-gradient(120deg, #F5C04E, #E8A317); color: #12233F; }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
+    .btn-outline:hover { border-color: #fff; }
+    .hero-small { font-size: 13.5px; color: #9FB4D0; }
+    .hero-small a { color: #F5C04E; }
+    .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-top: 34px; }
+    .proof div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 16px 18px; }
+    .proof b { font-size: 28px; display: block; line-height: 1.15; }
+    .proof span { font-size: 13.5px; color: #C7D5EA; display: block; margin-top: 4px; }
+    .proof .mono-sm { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #9FB4D0; }
+    /* ── Search & filters ── */
+    .toolbar { position: sticky; top: 49px; z-index: 90; background: rgba(247,249,252,.96); backdrop-filter: blur(8px); border-bottom: 1px solid #E6ECF5; }
+    .toolbar-inner { max-width: 1100px; margin: 0 auto; padding: 16px 1.25rem 12px; }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-box { flex: 1 1 280px; display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #D7E1EF; border-radius: 14px; padding: 0 16px; }
+    .search-box:focus-within { border-color: #1D6FE0; box-shadow: 0 0 0 3px rgba(29,111,224,.15); }
+    .search-box input { flex: 1; border: none; outline: none; font-size: 16px; padding: 14px 0; font-family: inherit; color: #12233F; background: transparent; min-width: 0; }
+    select.filter-select { border: 1.5px solid #D7E1EF; border-radius: 14px; background: #fff; padding: 0 14px; font-size: 15px; font-family: inherit; color: #24344D; min-height: 50px; }
+    .filter-tags { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: 12px; }
+    .filter-tags .label { font-size: .8rem; color: #5B6B7F; margin-right: .2rem; }
+    .filter-tag { padding: .42rem .9rem; min-height: 36px; border-radius: 20px; border: 1px solid #D7E1EF; background: #fff; color: #42546E; font-size: .82rem; font-family: inherit; cursor: pointer; transition: all .15s; }
+    .filter-tag:hover { border-color: #1D6FE0; color: #12233F; }
+    .filter-tag.active { background: #12233F; border-color: #12233F; color: #fff; }
+    .filter-tag:focus-visible, .btn:focus-visible, select:focus-visible { outline: 3px solid rgba(29,111,224,.4); outline-offset: 2px; }
+    .result-line { max-width: 1100px; margin: 0 auto; padding: 18px 1.25rem 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .result-count { font-size: 15px; color: #42546E; }
+    .result-count b { color: #12233F; }
+    .honest-note { font-size: 13.5px; color: #5B6B7F; }
+    .clear-all { background: none; border: none; color: #1D6FE0; font-size: 14px; cursor: pointer; font-family: inherit; padding: 4px 0; }
+    /* ── Table (desktop) ── */
+    .table-wrap { max-width: 1100px; margin: 14px auto 0; padding: 0 1.25rem; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #E6ECF5; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 22px rgba(15,32,64,.05); }
+    thead th { background: #12233F; color: #fff; text-align: left; font-size: 13.5px; font-weight: 650; padding: 13px 16px; white-space: nowrap; }
+    tbody td { padding: 14px 16px; border-top: 1px solid #EEF2F8; font-size: 15px; vertical-align: middle; }
+    tbody tr.row-main { cursor: pointer; }
+    tbody tr.row-main:hover { background: #F4F8FE; }
+    .company-name { font-weight: 700; color: #12233F; }
+    .expand-hint { color: #8CA0B8; font-size: 13px; margin-left: 8px; white-space: nowrap; }
+    .detail-row td { background: #F8FAFD; padding: 18px 20px 20px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; }
+    .detail-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5B6B7F; display: block; margin-bottom: 4px; }
+    .detail-value { font-size: 14.5px; color: #24344D; line-height: 1.65; word-break: break-word; white-space: pre-wrap; }
+    .detail-value a { word-break: break-all; }
+    /* ── Chips ── */
+    .chip { display: inline-block; padding: 3px 11px; border-radius: 12px; font-size: .76rem; font-weight: 650; white-space: nowrap; }
+    .chip-yes { background: #E6F9F0; color: #007646; }
+    .chip-no { background: #FEF2F2; color: #C53030; }
+    .chip-unknown { background: #EEF2F8; color: #5B6B7F; }
+    .chip-fresh { background: #E6F9F0; color: #007646; }
+    .chip-stale { background: #FFF4E0; color: #9A6206; }
+    .chip-history { background: #EEF2F8; color: #5B6B7F; }
+    .location-pill { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .76rem; font-weight: 550; background: #EBF3FE; color: #1D6FE0; white-space: nowrap; margin: 1px 2px; }
+    .updated { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #5B6B7F; white-space: nowrap; }
+    tr.is-history .company-name, tr.is-history td { color: #7A8AA0; }
+    /* ── Mobile cards ── */
+    .cards { display: none; max-width: 1100px; margin: 14px auto 0; padding: 0 1rem; }
+    .card { background: #fff; border: 1px solid #E6ECF5; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,32,64,.04); }
+    .card.is-history { opacity: .72; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-company { font-size: 17px; font-weight: 750; color: #12233F; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+    .card-toggle { margin-top: 12px; background: none; border: none; color: #1D6FE0; font-size: 14.5px; font-weight: 650; cursor: pointer; font-family: inherit; padding: 6px 0; }
+    .card-detail { margin-top: 12px; border-top: 1px dashed #E6ECF5; padding-top: 14px; display: none; }
+    .card-detail.open { display: block; }
+    .card-detail .detail-field { margin-bottom: 14px; }
+    .load-more { display: block; width: calc(100% - 2.5rem); max-width: 1050px; margin: 18px auto 8px; padding: 15px; border: 1.5px solid #D7E1EF; border-radius: 14px; background: #fff; color: #24344D; font-size: 15.5px; font-weight: 650; font-family: inherit; cursor: pointer; }
+    .load-more:hover { border-color: #1D6FE0; }
+    .loading, .error, .empty { text-align: center; padding: 3.5rem 1rem; color: #5B6B7F; font-size: 16px; }
+    .error { color: #C53030; }
+    /* ── Footer ── */
+    .footer { max-width: 1100px; margin: 44px auto 0; padding: 0 1.25rem 44px; }
+    .etiquette { background: #fff; border: 1px solid #E6ECF5; border-radius: 16px; padding: 22px 24px; }
+    .etiquette h2 { font-size: 17px; margin-bottom: 8px; }
+    .etiquette p, .etiquette li { font-size: 14.5px; color: #42546E; line-height: 1.75; }
+    .etiquette ul { padding-left: 20px; margin-top: 6px; }
+    .footer-note { text-align: center; color: #8CA0B8; font-size: 13px; margin-top: 26px; }
+    @media (max-width: 820px) {
+      .hero h1 { font-size: 30px; }
+      .hero-inner { padding: 34px 1.1rem 30px; }
+      .table-wrap { display: none; }
+      .cards { display: block; }
+      .toolbar { top: 48px; }
+      select.filter-select { flex: 1 1 140px; }
     }
-
-    @keyframes heroFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(-12px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #2D3748;
-      margin-bottom: 0.2rem;
-    }
-
-    .hero .subtitle {
-      font-size: 0.95rem;
-      color: #6B7B8D;
-      max-width: 600px;
-      margin: 0 auto 0.5rem;
-      animation: heroFadeIn 1s ease-out 0.2s both;
-    }
-
-
-    /* ── Quick Filter Tags ────────────────────── */
-    .filter-tags {
-      max-width: 1200px;
-      margin: 1rem auto 0;
-      padding: 0 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .filter-tags .label {
-      font-size: 0.8rem;
-      color: #6B7B8D;
-      margin-right: 0.25rem;
-    }
-
-    .filter-tag {
-      padding: 0.3rem 0.85rem;
-      border-radius: 20px;
-      border: 1px solid #D1D9E0;
-      background: #fff;
-      color: #4A5568;
-      font-size: 0.78rem;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-tag:hover {
-      background: #F0F4F8;
-      border-color: #A0AEC0;
-      color: #2D3748;
-    }
-
-    .filter-tag.active {
-      background: #0060B9;
-      border-color: #0060B9;
-      color: #fff;
-    }
-
-    /* ── Loading Skeleton ──────────────────────── */
-    .loading {
-      max-width: 1200px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-
-    .skeleton-row {
-      display: flex;
-      gap: 12px;
-      padding: 16px 12px;
-      border-bottom: 1px solid #F0F0F0;
-    }
-
-    .skeleton-cell {
-      height: 14px;
-      background: linear-gradient(90deg, #EAEEF2 25%, #F4F7FA 50%, #EAEEF2 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.5s ease-in-out infinite;
-      border-radius: 6px;
-    }
-
-    .skeleton-cell.w1 {
-      flex: 1;
-    }
-
-    .skeleton-cell.w2 {
-      flex: 2;
-    }
-
-    .skeleton-cell.w3 {
-      flex: 2.5;
-    }
-
-    .skeleton-cell.w05 {
-      flex: 0.6;
-    }
-
-    .skeleton-header {
-      margin-bottom: 4px;
-      padding: 14px 12px;
-      background: #4C5D67;
-      border-radius: 12px 12px 0 0;
-    }
-
-    .skeleton-header .skeleton-cell {
-      height: 12px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 25%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.08) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.5s ease-in-out infinite;
-    }
-
-    @keyframes shimmer {
-      0% {
-        background-position: 200% 0;
-      }
-
-      100% {
-        background-position: -200% 0;
-      }
-    }
-
-    .error {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: #E53E3E;
-    }
-
-    /* ── Table Container ──────────────────────── */
-    .table-wrapper {
-      max-width: 1200px;
-      margin: 1.5rem auto;
-      padding: 0 1rem;
-    }
-
-
-    /* ── Tabulator Theme Overrides ─────────────── */
-    .tabulator {
-      background-color: #fff !important;
-      border: 1px solid #E2E8F0 !important;
-      border-radius: 12px !important;
-      font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif !important;
-      font-size: 0.85rem !important;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06) !important;
-    }
-
-    .tabulator .tabulator-header {
-      background: #4C5D67 !important;
-      border-bottom: none !important;
-      position: sticky !important;
-      top: 0 !important;
-      z-index: 10 !important;
-    }
-
-    .tabulator .tabulator-header .tabulator-col {
-      background: transparent !important;
-      border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-    }
-
-    .tabulator .tabulator-header .tabulator-col .tabulator-col-title {
-      color: #fff !important;
-      font-weight: 600 !important;
-      font-size: 0.85rem !important;
-      white-space: normal !important;
-      overflow: visible !important;
-      text-overflow: clip !important;
-      line-height: 1.4 !important;
-    }
-
-    .tabulator .tabulator-header .tabulator-col {
-      min-height: 60px !important;
-    }
-
-    .tabulator .tabulator-header .tabulator-col.tabulator-sortable .tabulator-col-title {
-      padding-right: 20px !important;
-    }
-
-    /* Header filter inputs */
-    .tabulator .tabulator-header .tabulator-header-filter input {
-      background: rgba(255, 255, 255, 0.12) !important;
-      border: 1px solid rgba(255, 255, 255, 0.2) !important;
-      border-radius: 6px !important;
-      color: #fff !important;
-      padding: 4px 8px !important;
-      font-size: 0.75rem !important;
-      font-family: inherit !important;
-      outline: none !important;
-    }
-
-    .tabulator .tabulator-header .tabulator-header-filter input::placeholder {
-      color: rgba(255, 255, 255, 0.5) !important;
-    }
-
-    .tabulator .tabulator-header .tabulator-header-filter input:focus {
-      border-color: rgba(255, 255, 255, 0.5) !important;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1) !important;
-    }
-
-    .tabulator .tabulator-header .tabulator-header-filter select {
-      background: rgba(255, 255, 255, 0.12) !important;
-      border: 1px solid rgba(255, 255, 255, 0.2) !important;
-      border-radius: 6px !important;
-      color: #fff !important;
-      padding: 4px 6px !important;
-      font-size: 0.75rem !important;
-      font-family: inherit !important;
-      outline: none !important;
-    }
-
-    /* Table rows */
-    .tabulator .tabulator-tableholder .tabulator-table .tabulator-row {
-      background-color: #fff !important;
-      border-bottom: 1px solid #F0F0F5 !important;
-      border-left: 3px solid transparent !important;
-      transition: background 0.15s ease, border-left-color 0.15s ease;
-    }
-
-    .tabulator .tabulator-tableholder .tabulator-table .tabulator-row:nth-child(even) {
-      background-color: #FAFBFC !important;
-    }
-
-    .tabulator .tabulator-tableholder .tabulator-table .tabulator-row:hover {
-      background-color: #F0F7FF !important;
-      border-left-color: #0060B9 !important;
-    }
-
-    .tabulator .tabulator-tableholder .tabulator-table .tabulator-row .tabulator-cell {
-      border-right: 1px solid #F0F0F5 !important;
-      color: #2D3748 !important;
-      padding: 12px 14px !important;
-      overflow-wrap: break-word !important;
-      word-break: break-word !important;
-      white-space: normal !important;
-    }
-
-    /* Sort arrows */
-    .tabulator .tabulator-header .tabulator-col.tabulator-sortable .tabulator-arrow {
-      border-bottom-color: #fff !important;
-    }
-
-    /* Pagination */
-    .tabulator .tabulator-footer {
-      background: #FAFBFC !important;
-      border-top: 1px solid #E2E8F0 !important;
-    }
-
-    .tabulator .tabulator-footer .tabulator-page {
-      background: #fff !important;
-      border: 1px solid #D1D9E0 !important;
-      border-radius: 6px !important;
-      color: #4A5568 !important;
-      margin: 0 2px !important;
-      padding: 4px 10px !important;
-      font-family: inherit !important;
-    }
-
-    .tabulator .tabulator-footer .tabulator-page.active {
-      background: #0060B9 !important;
-      color: #fff !important;
-      border-color: #0060B9 !important;
-    }
-
-    .tabulator .tabulator-footer .tabulator-page:hover {
-      background: #F0F4F8 !important;
-      color: #2D3748 !important;
-    }
-
-    .tabulator .tabulator-footer .tabulator-page-counter {
-      color: #6B7B8D !important;
-    }
-
-    /* Status badge */
-    .status-yes {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: #E6F9F0;
-      color: #007646;
-    }
-
-    .status-no {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: #FEF2F2;
-      color: #C53030;
-    }
-
-    /* Location pill */
-    .location-pill {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 12px;
-      font-size: 0.72rem;
-      font-weight: 500;
-      background: #EBF5FF;
-      color: #0060B9;
-      white-space: nowrap;
-      margin: 1px 2px;
-    }
-
-    /* ── Footer ───────────────────────────────── */
-    .footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      color: #A0AEC0;
-      font-size: 0.8rem;
-    }
-
-    /* ── Mobile Cards ─────────────────────────── */
-    .mobile-cards {
-      display: none;
-      max-width: 1200px;
-      margin: 1rem auto;
-      padding: 0 0.75rem;
-    }
-
-    .company-card {
-      background: #fff;
-      border: 1px solid #E2E8F0;
-      border-radius: 12px;
-      padding: 1rem 1.1rem;
-      margin-bottom: 0.75rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      transition: box-shadow 0.3s, border-color 0.3s;
-    }
-
-    .company-card:hover {
-      border-color: #CBD5E0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.6rem;
-    }
-
-    .card-company {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #1A202C;
-    }
-
-    .card-field {
-      margin-bottom: 0.45rem;
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-
-    .card-label {
-      color: #6B7B8D;
-      font-weight: 600;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      display: block;
-      margin-bottom: 0.1rem;
-    }
-
-    .card-value {
-      color: #2D3748;
-      word-break: break-word;
-    }
-
-    .card-value a {
-      color: #0060B9;
-      text-decoration: none;
-      word-break: break-all;
-    }
-
-    .load-more-btn {
-      display: block;
-      width: 100%;
-      padding: 0.8rem;
-      margin: 0.5rem 0 2rem;
-      border: 1px solid #D1D9E0;
-      border-radius: 10px;
-      background: #fff;
-      color: #4A5568;
-      font-size: 0.9rem;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-
-    .load-more-btn:hover {
-      background: #F0F4F8;
-      color: #2D3748;
-    }
-
-    /* ── Responsive ───────────────────────────── */
-    @media (max-width: 768px) {
-      .hero {
-        padding: 2rem 1rem 1.2rem;
-      }
-
-      .hero h1 {
-        font-size: 1.5rem;
-      }
-
-      .filter-tags {
-        gap: 0.35rem;
-      }
-
-      /* Hide Tabulator, show cards */
-      .table-wrapper {
-        display: none !important;
-      }
-
-      .mobile-cards {
-        display: block !important;
-      }
-    }
-
-    @media (min-width: 769px) {
-      .mobile-cards {
-        display: none !important;
-      }
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
-
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0B15S3V2YH"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-0B15S3V2YH');
   </script>
 </head>
 
 <body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/zh/" class="site-brand">Brian Hsu</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/zh/">首頁</a>
+        <a href="/zh/blog/">部落格</a>
+        <a href="/zh/projects/">專案</a>
+        <a href="/zh/about/">關於</a>
+        <a href="/referhero/" class="current">內推網絡</a>
+        <a href="/zh/support/">贊助</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Back to Home -->
-  <a href="/" aria-label="返回首頁"
-    style="display:inline-block;font-size:0.85rem;color:#6B7B8D;padding:0.75rem 1.25rem;text-decoration:none;transition:color 0.2s;"
-    onmouseover="this.style.color='#2D3748'" onmouseout="this.style.color='#6B7B8D'">← Back to Home</a>
-
-  <!-- Hero Section -->
   <section class="hero">
-    <h1 id="page-title">歹晚郎內推互助網絡</h1>
-    <p class="subtitle" id="page-subtitle">載入資料中…</p>
-  </section>
-
-  <!-- Quick Filter Tags -->
-  <div class="filter-tags" id="filter-tags" style="display:none;">
-    <span class="label">快速篩選地點：</span>
-    <button class="filter-tag active" data-filter="" data-filter-type="location">全部</button>
-  </div>
-  <div class="filter-tags" id="filter-tags-company" style="display:none;">
-    <span class="label">快速篩選公司：</span>
-    <button class="filter-tag active" data-filter="" data-filter-type="company">全部</button>
-  </div>
-
-  <!-- Loading Skeleton -->
-  <div class="loading" id="loading">
-    <div class="skeleton-header">
-      <div class="skeleton-row">
-        <div class="skeleton-cell w1"></div>
-        <div class="skeleton-cell w2"></div>
-        <div class="skeleton-cell w05"></div>
-        <div class="skeleton-cell w2"></div>
-        <div class="skeleton-cell w1"></div>
-        <div class="skeleton-cell w3"></div>
-        <div class="skeleton-cell w05"></div>
+    <div class="hero-inner">
+      <p class="hero-mono"><span class="dot">●</span> referhero — since 2020 · <span id="mono-count">426 volunteers</span> · 302 companies · 8 regions</p>
+      <h1>歹晚郎內推互助網絡</h1>
+      <p class="hero-sub">2020 年從我身邊十幾二十個人開始，一路長成海外台灣人的內推互助網絡。不只是工程師——成員遍布美國、亞太、歐洲、加拿大、日本、英國、新加坡、澳洲，各種職缺都有人願意幫忙。不是求職平台，是一群人互相拉一把。</p>
+      <div class="hero-btns">
+        <a class="btn btn-warm" href="#search">找內推</a>
+        <a class="btn btn-outline" href="https://bit.ly/4pjIXbV" target="_blank" rel="noopener noreferrer">我願意幫忙內推</a>
+        <span class="hero-small">已加入？用填表時的 email 連結即可更新你的資料。</span>
+      </div>
+      <div class="proof">
+        <div><b id="proof-members">426</b><span>位志願者</span><span class="mono-sm" id="proof-fresh">載入中…</span></div>
+        <div><b id="proof-companies">302</b><span>家公司</span><span class="mono-sm">Google · Amazon · Apple…</span></div>
+        <div><b>8</b><span>個地區</span><span class="mono-sm">US · APAC · EU · CA · JP…</span></div>
+        <div><b>2020</b><span>年創立</span><span class="mono-sm">since 2020</span></div>
       </div>
     </div>
-    <div class="skeleton-row">
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w05"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w3"></div>
-      <div class="skeleton-cell w05"></div>
-    </div>
-    <div class="skeleton-row">
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w05"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w3"></div>
-      <div class="skeleton-cell w05"></div>
-    </div>
-    <div class="skeleton-row">
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w05"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w3"></div>
-      <div class="skeleton-cell w05"></div>
-    </div>
-    <div class="skeleton-row">
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w05"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w3"></div>
-      <div class="skeleton-cell w05"></div>
-    </div>
-    <div class="skeleton-row">
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w05"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w3"></div>
-      <div class="skeleton-cell w05"></div>
-    </div>
-    <div class="skeleton-row">
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w05"></div>
-      <div class="skeleton-cell w2"></div>
-      <div class="skeleton-cell w1"></div>
-      <div class="skeleton-cell w3"></div>
-      <div class="skeleton-cell w05"></div>
+  </section>
+
+  <div class="toolbar" id="search">
+    <div class="toolbar-inner">
+      <div class="search-row">
+        <label class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input id="global-search" type="search" placeholder="搜尋公司、職能、地點、關鍵字…" aria-label="搜尋公司、職能、地點、關鍵字">
+        </label>
+        <select id="status-filter" class="filter-select" aria-label="招人狀態">
+          <option value="">招人狀態：全部</option>
+          <option value="yes">✓ 持續招人</option>
+          <option value="no">✗ 暫停招募</option>
+        </select>
+        <select id="fresh-filter" class="filter-select" aria-label="資料新鮮度">
+          <option value="">新鮮度：全部</option>
+          <option value="fresh">近一年更新</option>
+          <option value="stale">待確認（1–2 年）</option>
+          <option value="history">歷史名單（2 年以上）</option>
+        </select>
+      </div>
+      <div class="filter-tags" id="filter-tags-location" style="display:none;">
+        <span class="label">地點：</span>
+        <button class="filter-tag active" data-filter="" data-filter-type="location" aria-pressed="true">全部</button>
+      </div>
+      <div class="filter-tags" id="filter-tags-company" style="display:none;">
+        <span class="label">公司：</span>
+        <button class="filter-tag active" data-filter="" data-filter-type="company" aria-pressed="true">全部</button>
+      </div>
     </div>
   </div>
 
-  <!-- Error -->
-  <div class="error" id="error" style="display:none;">
-    <p>⚠️ 無法載入資料，請稍後再試。</p>
+  <div class="result-line" id="result-line" style="display:none;">
+    <p class="result-count" id="result-count"></p>
+    <p class="honest-note" id="honest-note"></p>
+    <button class="clear-all" id="clear-all" style="display:none;">清除全部篩選</button>
   </div>
 
-  <!-- Table (Desktop) -->
-  <div class="table-wrapper" id="table-wrapper" style="display:none;">
-    <div id="tabulator-table"></div>
+  <div class="loading" id="loading">載入志願者名單中…</div>
+  <div class="error" id="error" style="display:none;">⚠️ 無法載入資料，請稍後再試。</div>
+  <div class="empty" id="empty" style="display:none;">沒有找到符合條件的志願者。換個關鍵字，或清除篩選試試。</div>
+
+  <div class="table-wrap" id="table-wrap" style="display:none;">
+    <table aria-label="內推志願者名單">
+      <thead>
+        <tr><th>公司</th><th>接受地點</th><th>招人狀態</th><th>新鮮度</th><th>最後更新</th></tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
   </div>
+  <div class="cards" id="cards"></div>
+  <button class="load-more" id="load-more" style="display:none;"></button>
 
-  <!-- Cards (Mobile) -->
-  <div class="mobile-cards" id="mobile-cards" style="display:none;"></div>
-
+  <footer class="footer">
+    <div class="etiquette">
+      <h2>聯絡志願者前，請先看這裡</h2>
+      <p>每位志願者都是無償幫忙。你的禮貌，決定這個網絡能不能長久。</p>
+      <ul>
+        <li>先備好：目標職缺連結、履歷、一段簡短的第三人稱自我介紹。</li>
+        <li>一次聯絡一位，不要群發同一封信給很多人。</li>
+        <li>給對方拒絕的空間；沒回覆就不要追問第二次以上。</li>
+        <li>成功拿到面試或 offer，記得回來道謝——也歡迎你成為下一個幫忙的人。</li>
+      </ul>
+    </div>
+    <p class="footer-note">歹晚郎內推互助網絡 · since 2020 · 資料由社群志願者提供 · <a href="/zh/projects/">關於這個專案</a></p>
+  </footer>
 
   <script>
     const _p = [
@@ -619,375 +243,256 @@
       'b3V0cHV0PWNzdg=='
     ];
     const CSV_URL = _p.map(s => atob(s)).join('');
+    const PAGE_SIZE = 50;
+    let allData = [], filteredData = [], visibleCount = PAGE_SIZE;
+    const state = { query: '', status: '', fresh: '', location: '', company: '' };
 
-    let table; // Tabulator instance
-    let allData = []; // Store all data for mobile cards
-    let filteredData = []; // Current filtered data for mobile
-    let mobilePage = 0;
-    const MOBILE_PAGE_SIZE = 20;
+    const _escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    function escapeHtml(str) { return str ? String(str).replace(/[&<>"']/g, c => _escapeMap[c]) : ''; }
+    function autoLink(text) {
+      if (!text || text === '-') return '<span style="color:#B9C6D8">-</span>';
+      let result = escapeHtml(text).replace(/(https?:\/\/[^\s,\n<]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      result = result.replace(/([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g,
+        '<a href="mailto:$1">$1</a>');
+      return result;
+    }
+    function formatLocationPills(text) {
+      if (!text || text === '-') return '<span style="color:#B9C6D8">-</span>';
+      const parts = text.split(/[,、;；\/]+/).map(s => s.trim()).filter(Boolean);
+      return parts.map(p => `<span class="location-pill">${escapeHtml(p)}</span>`).join(' ');
+    }
+    function freshnessOf(date) {
+      if (!date || isNaN(date.getTime())) return { key: 'history', label: '歷史名單', cls: 'chip-history' };
+      const ageDays = (Date.now() - date.getTime()) / 86400000;
+      if (ageDays <= 365) return { key: 'fresh', label: '近一年更新', cls: 'chip-fresh' };
+      if (ageDays <= 730) return { key: 'stale', label: '待確認', cls: 'chip-stale' };
+      return { key: 'history', label: '歷史名單', cls: 'chip-history' };
+    }
+    function statusOf(hiring) {
+      if (hiring && hiring.includes('Yes')) return { key: 'yes', html: '<span class="chip chip-yes">✓ 持續招人</span>' };
+      if (hiring && hiring.includes('No')) return { key: 'no', html: '<span class="chip chip-no">✗ 暫停招募</span>' };
+      return { key: 'unknown', html: '<span class="chip chip-unknown">未註明</span>' };
+    }
+    function fmtDate(d) {
+      if (!d || isNaN(d.getTime())) return '-';
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
 
     Papa.parse(CSV_URL, {
       download: true,
       skipEmptyLines: true,
       complete: function (results) {
         const rows = results.data;
-        if (!rows || rows.length < 3) {
-          showError();
-          return;
-        }
-
-        // Row 0 = title/prompt text, Row 1 = headers, Row 2+ = data
-        const titleRow = rows[0];
-        const headers = rows[1];
-        const dataRows = rows.slice(2);
-
-        // Set page title from Row 0 (shifted to index 1 by Timestamp column)
-        const titleText = titleRow[1] || titleRow[0] || '';
-        if (titleText) {
-          document.getElementById('page-subtitle').innerHTML = autoLink(titleText);
-        }
-
-        // Convert to JSON array of objects with short keys for Tabulator
+        if (!rows || rows.length < 3) { showError(); return; }
         const COL_KEYS = ['timestamp', 'company', 'contact', 'maxJobs', 'requirements', 'location', 'notes', 'hiring'];
-        const COL_HEADERS = headers;
-
-        const jsonData = dataRows
+        allData = rows.slice(2)
           .filter(row => row.some(cell => cell && cell.trim() !== ''))
           .map(row => {
             const obj = {};
-            COL_KEYS.forEach((key, i) => {
-              obj[key] = (row[i] || '').trim() || '-';
-            });
+            COL_KEYS.forEach((key, i) => { obj[key] = (row[i] || '').trim() || '-'; });
+            obj._date = new Date(obj.timestamp);
+            obj._fresh = freshnessOf(obj._date);
+            obj._status = statusOf(obj.hiring);
+            obj._search = [obj.company, obj.location, obj.requirements, obj.notes].join(' ').toLowerCase();
             return obj;
-          });
-
-
-        // Collect unique values for dropdown filters
-        const locationValues = [...new Set(jsonData.map(d => d.location))].filter(v => v !== '-').sort();
-        const maxJobValues = [...new Set(jsonData.map(d => d.maxJobs))].filter(v => v !== '-').sort();
-        const hiringValues = [...new Set(jsonData.map(d => d.hiring))].filter(v => v !== '-').sort();
-
-        // Build Tabulator
-        initTable(jsonData, COL_HEADERS, locationValues, maxJobValues, hiringValues);
+          })
+          .sort((a, b) => (b._date.getTime() || 0) - (a._date.getTime() || 0));
+        init();
       },
-      error: function (err) {
-        console.error('CSV 解析錯誤:', err);
-        showError();
-      }
+      error: function () { showError(); }
     });
 
-    function initTable(data, colHeaders, locationValues, maxJobValues, hiringValues) {
-      allData = data;
-      filteredData = data;
-
+    function init() {
       document.getElementById('loading').style.display = 'none';
-      document.getElementById('table-wrapper').style.display = 'block';
-      document.getElementById('mobile-cards').style.display = 'block';
-      document.getElementById('filter-tags').style.display = 'flex';
-      document.getElementById('filter-tags-company').style.display = 'flex';
+      const freshCount = allData.filter(d => d._fresh.key === 'fresh').length;
+      const companyCount = new Set(allData.map(d => d.company.toLowerCase())).size;
+      document.getElementById('proof-members').textContent = allData.length;
+      document.getElementById('proof-companies').textContent = companyCount;
+      document.getElementById('proof-fresh').textContent = `${freshCount} 位近一年更新`;
+      document.getElementById('mono-count').textContent = `${allData.length} volunteers`;
+      document.getElementById('honest-note').textContent =
+        `共 ${allData.length} 位志願者，其中 ${freshCount} 位近一年更新；歷史名單可能已換工作，聯絡前請留意新鮮度標籤。`;
+      buildPills();
+      bindControls();
+      applyFilters();
+    }
 
-      // Set total count on both "全部" buttons
-      document.querySelector('#filter-tags .filter-tag[data-filter=""]').innerHTML = `全部 <small>(${data.length})</small>`;
-      document.querySelector('#filter-tags-company .filter-tag[data-filter=""]').innerHTML = `全部 <small>(${data.length})</small>`;
-
-      // Dynamically generate top company filter buttons (up to 9, grouped by first word, sorted by count descending)
-      const companyGroupCounts = {};
-      data.forEach(row => {
-        const c = (row.company || '').trim();
-        if (c && c !== '-') {
-          const firstWord = c.split(/[\s\/,]+/)[0];
-          companyGroupCounts[firstWord] = (companyGroupCounts[firstWord] || 0) + 1;
-        }
+    function buildPills() {
+      const companyCounts = {};
+      allData.forEach(row => {
+        const firstWord = (row.company || '').split(/[\s\/,]+/)[0];
+        if (firstWord && firstWord !== '-') companyCounts[firstWord] = (companyCounts[firstWord] || 0) + 1;
       });
-      const topCompanies = Object.entries(companyGroupCounts)
-        .sort((a, b) => b[1] - a[1])
-        .filter(([, count]) => count > 0)
-        .slice(0, 9);
-
-      const companyContainer = document.getElementById('filter-tags-company');
+      const topCompanies = Object.entries(companyCounts).sort((a, b) => b[1] - a[1]).slice(0, 9);
+      const compContainer = document.getElementById('filter-tags-company');
+      compContainer.querySelector('.filter-tag').innerHTML = `全部 <small>(${allData.length})</small>`;
       topCompanies.forEach(([name, count]) => {
         const btn = document.createElement('button');
-        btn.className = 'filter-tag';
-        btn.dataset.filter = name;
-        btn.dataset.filterType = 'company';
+        btn.className = 'filter-tag'; btn.dataset.filter = name; btn.dataset.filterType = 'company';
+        btn.setAttribute('aria-pressed', 'false');
         btn.innerHTML = `${escapeHtml(name)} <small>(${count})</small>`;
-        companyContainer.appendChild(btn);
+        compContainer.appendChild(btn);
       });
+      compContainer.style.display = 'flex';
 
-      // Dynamically generate top location filter buttons
       const regionDefinitions = [
-        { label: '🇺🇸 美國', filter: '美國|us|usa|sjc|mtv|sea|ny', isCountry: true },
-        { label: '🌏 亞太', filter: '亞太|tw|taiwan|hk|cn|china|台灣|taipei|hsinchu', isCountry: false },
-        { label: '🇨🇦 加拿大', filter: '加拿大|canada|vancouver|toronto', isCountry: true },
-        { label: '🇪🇺 歐洲', filter: '歐洲|eu|europe|uk|netherlands|germany|荷蘭|德國|英國|倫敦|london|berlin|amsterdam', isCountry: false },
-        { label: '🇬🇧 英國', filter: '英國|uk|london|倫敦', isCountry: true },
-        { label: '🇸🇬 新加坡', filter: '新加坡|singapore|sg', isCountry: true },
-        { label: '🇯🇵 日本', filter: '日本|japan|jp|tokyo', isCountry: true },
-        { label: '🇦🇺 澳洲', filter: '澳洲|australia|sydney|au', isCountry: true }
+        { label: '🇺🇸 美國', filter: '美國|usa|sjc|mtv|sea|ny' },
+        { label: '🌏 亞太', filter: '亞太|taiwan|hk|china|台灣|taipei|hsinchu' },
+        { label: '🇪🇺 歐洲', filter: '歐洲|europe|netherlands|germany|荷蘭|德國|berlin|amsterdam' },
+        { label: '🇨🇦 加拿大', filter: '加拿大|canada|vancouver|toronto' },
+        { label: '🇯🇵 日本', filter: '日本|japan|tokyo' },
+        { label: '🇬🇧 英國', filter: '英國|london|倫敦' },
+        { label: '🇸🇬 新加坡', filter: '新加坡|singapore' },
+        { label: '🇦🇺 澳洲', filter: '澳洲|australia|sydney' }
       ];
-
-      // Calculate counts
-      const regionCounts = regionDefinitions.map(region => {
-        const keywords = region.filter.split('|').map(k => k.toLowerCase());
-        const count = data.filter(row =>
-          row.location && keywords.some(kw => row.location.toLowerCase().includes(kw))
-        ).length;
-        return { ...region, count };
-      });
-
-      // Sort by count descending. If tied, '加拿大' or larger region logic is implicit since sort is stable
-      const topLocations = regionCounts
+      const locContainer = document.getElementById('filter-tags-location');
+      locContainer.querySelector('.filter-tag').innerHTML = `全部 <small>(${allData.length})</small>`;
+      regionDefinitions
+        .map(r => ({ ...r, count: allData.filter(d => matchLocation(d, r.filter)).length }))
         .filter(r => r.count > 0)
         .sort((a, b) => b.count - a.count)
-        .slice(0, 8); // Max 8
-
-      const locContainer = document.getElementById('filter-tags');
-      topLocations.forEach(loc => {
-        const btn = document.createElement('button');
-        btn.className = 'filter-tag';
-        btn.dataset.filter = loc.filter;
-        btn.dataset.filterType = 'location';
-        btn.innerHTML = `${escapeHtml(loc.label)} <small>(${loc.count})</small>`;
-        locContainer.appendChild(btn);
-      });
-
-
-      // ── Tabulator (Desktop) ──
-      table = new Tabulator("#tabulator-table", {
-        data: data,
-        layout: "fitColumns",
-        responsiveLayout: "collapse",
-        pagination: "local",
-        paginationSize: 30,
-        paginationCounter: "rows",
-        movableColumns: false,
-        placeholder: "沒有找到符合條件的資料",
-        columns: [
-          {
-            title: colHeaders[1] || "內推的公司",
-            field: "company",
-            widthGrow: 1,
-            headerFilter: "input",
-            headerFilterPlaceholder: "搜尋公司…",
-            sorter: "string",
-            formatter: function (cell) {
-              const val = cell.getValue();
-              return val && val !== '-' ? `<strong style="color:#1A202C">${escapeHtml(val)}</strong>` : '<span style="color:#CBD5E0">-</span>';
-            }
-          },
-          {
-            title: colHeaders[2] || "接受內推方式",
-            field: "contact",
-            widthGrow: 2,
-            formatter: function (cell) {
-              return autoLink(cell.getValue());
-            }
-          },
-          {
-            title: colHeaders[3] || "最多職缺數",
-            field: "maxJobs",
-            widthGrow: 0.6,
-            sorter: "string",
-            hozAlign: "center"
-          },
-          {
-            title: colHeaders[4] || "需要提供的資料",
-            field: "requirements",
-            widthGrow: 2,
-            formatter: "textarea"
-          },
-          {
-            title: colHeaders[5] || "接受地點",
-            field: "location",
-            widthGrow: 1,
-            sorter: "string",
-            formatter: function (cell) {
-              return formatLocationPills(cell.getValue());
-            }
-          },
-          {
-            title: colHeaders[6] || "備註",
-            field: "notes",
-            widthGrow: 2.5,
-            formatter: "textarea"
-          },
-          {
-            title: colHeaders[7] || "正常招人",
-            field: "hiring",
-            widthGrow: 0.8,
-            headerFilter: "list",
-            headerFilterParams: { values: { "": "全部", "Yes (持續招人）": "✓ Yes", "No (暫停招募）": "✗ No" } },
-            headerFilterPlaceholder: "全部",
-            sorter: "string",
-            hozAlign: "center",
-            formatter: function (cell) {
-              const val = cell.getValue();
-              if (val && val.includes('Yes')) return '<span class="status-yes">✓ 持續招人</span>';
-              if (val && val.includes('No')) return '<span class="status-no">✗ 暫停招募</span>';
-              return val && val !== '-' ? escapeHtml(val) : '<span style="color:#CBD5E0">-</span>';
-            }
-          },
-          {
-            title: "更新時間",
-            field: "timestamp",
-            widthGrow: 0.9,
-            hozAlign: "center",
-            sorter: function (a, b) {
-              // Custom sorter for raw "M/D/YYYY HH:mm:ss" strings
-              const dateA = new Date(a).getTime() || 0;
-              const dateB = new Date(b).getTime() || 0;
-              return dateA - dateB;
-            },
-            formatter: function (cell) {
-              const val = cell.getValue();
-              if (!val || val === '-') return '<span style="color:#CBD5E0">-</span>';
-              // Format "2/23/2026 14:18:12" to "2026-02-23"
-              const d = new Date(val);
-              if (isNaN(d.getTime())) return escapeHtml(val);
-              const yyyy = d.getFullYear();
-              const mm = String(d.getMonth() + 1).padStart(2, '0');
-              const dd = String(d.getDate()).padStart(2, '0');
-              return `<span style="color:#6B7B8D;font-size:0.8rem;">${yyyy}-${mm}-${dd}</span>`;
-            }
-          }
-        ],
-
-      });
-
-      // ── Mobile Cards ──
-      renderMobileCards();
-
-
-      // ── Quick filter tags (location) ──
-      document.querySelectorAll('#filter-tags .filter-tag').forEach(btn => {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('#filter-tags .filter-tag').forEach(b => b.classList.remove('active'));
-          this.classList.add('active');
-          applyActiveTagFilter();
+        .forEach(loc => {
+          const btn = document.createElement('button');
+          btn.className = 'filter-tag'; btn.dataset.filter = loc.filter; btn.dataset.filterType = 'location';
+          btn.setAttribute('aria-pressed', 'false');
+          btn.innerHTML = `${escapeHtml(loc.label)} <small>(${loc.count})</small>`;
+          locContainer.appendChild(btn);
         });
-      });
-
-      // ── Quick filter tags (company) ──
-      document.querySelectorAll('#filter-tags-company .filter-tag').forEach(btn => {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('#filter-tags-company .filter-tag').forEach(b => b.classList.remove('active'));
-          this.classList.add('active');
-          applyActiveTagFilter();
-        });
-      });
+      locContainer.style.display = 'flex';
     }
 
-    function applyActiveTagFilter() {
-      // Check location filter
-      const activeLocTag = document.querySelector('#filter-tags .filter-tag.active');
-      const locVal = activeLocTag ? activeLocTag.dataset.filter : '';
-      // Check company filter
-      const activeCompTag = document.querySelector('#filter-tags-company .filter-tag.active');
-      const compVal = activeCompTag ? activeCompTag.dataset.filter : '';
+    function matchLocation(row, filter) {
+      if (!filter) return true;
+      const keywords = filter.split('|').map(k => k.toLowerCase());
+      return row.location && keywords.some(kw => row.location.toLowerCase().includes(kw));
+    }
 
-      if (!locVal && !compVal) {
-        table.clearFilter();
-        filteredData = allData;
-      } else {
-        const matchFn = (rowData) => {
-          // Location match (if active)
-          let locMatch = true;
-          if (locVal) {
-            const keywords = locVal.split('|').map(k => k.toLowerCase());
-            locMatch = rowData.location && keywords.some(kw => rowData.location.toLowerCase().includes(kw));
-          }
-          // Company match (if active)
-          let compMatch = true;
-          if (compVal) {
-            compMatch = rowData.company && rowData.company.includes(compVal);
-          }
-          return locMatch && compMatch;
+    function bindControls() {
+      let debounce;
+      document.getElementById('global-search').addEventListener('input', e => {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => { state.query = e.target.value.trim().toLowerCase(); applyFilters(); }, 180);
+      });
+      document.getElementById('status-filter').addEventListener('change', e => { state.status = e.target.value; applyFilters(); });
+      document.getElementById('fresh-filter').addEventListener('change', e => { state.fresh = e.target.value; applyFilters(); });
+      document.querySelectorAll('.filter-tag').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const type = this.dataset.filterType;
+          document.querySelectorAll(`.filter-tag[data-filter-type="${type}"]`).forEach(b => {
+            b.classList.remove('active'); b.setAttribute('aria-pressed', 'false');
+          });
+          this.classList.add('active'); this.setAttribute('aria-pressed', 'true');
+          state[type] = this.dataset.filter;
+          applyFilters();
+        });
+      });
+      document.getElementById('clear-all').addEventListener('click', () => {
+        state.query = ''; state.status = ''; state.fresh = ''; state.location = ''; state.company = '';
+        document.getElementById('global-search').value = '';
+        document.getElementById('status-filter').value = '';
+        document.getElementById('fresh-filter').value = '';
+        document.querySelectorAll('.filter-tag').forEach(b => {
+          const on = b.dataset.filter === '';
+          b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyFilters();
+      });
+      document.getElementById('load-more').addEventListener('click', () => { visibleCount += PAGE_SIZE; render(); });
+    }
+
+    function applyFilters() {
+      filteredData = allData.filter(row => {
+        if (state.query && !row._search.includes(state.query)) return false;
+        if (state.status && row._status.key !== state.status) return false;
+        if (state.fresh && row._fresh.key !== state.fresh) return false;
+        if (!matchLocation(row, state.location)) return false;
+        if (state.company && !row.company.includes(state.company)) return false;
+        return true;
+      });
+      visibleCount = PAGE_SIZE;
+      render();
+    }
+
+    function detailHtml(row) {
+      const fields = [
+        ['聯絡方式', autoLink(row.contact)],
+        ['最多接受職缺數', escapeHtml(row.maxJobs)],
+        ['需要提供的資料', escapeHtml(row.requirements)],
+        ['備註', autoLink(row.notes)]
+      ];
+      return fields.map(([label, value]) =>
+        `<div><span class="detail-label">${label}</span><div class="detail-value">${value}</div></div>`).join('');
+    }
+
+    function render() {
+      const visible = filteredData.slice(0, visibleCount);
+      const hasFilter = state.query || state.status || state.fresh || state.location || state.company;
+      document.getElementById('result-line').style.display = 'flex';
+      document.getElementById('result-count').innerHTML =
+        `找到 <b>${filteredData.length}</b> 位志願者（依最後更新排序，新到舊）`;
+      document.getElementById('clear-all').style.display = hasFilter ? 'inline-block' : 'none';
+      document.getElementById('empty').style.display = filteredData.length ? 'none' : 'block';
+      document.getElementById('table-wrap').style.display = filteredData.length ? 'block' : 'none';
+
+      document.getElementById('table-body').innerHTML = visible.map((row, i) => `
+        <tr class="row-main ${row._fresh.key === 'history' ? 'is-history' : ''}" data-idx="${i}" tabindex="0" aria-expanded="false">
+          <td><span class="company-name">${escapeHtml(row.company)}</span><span class="expand-hint">詳情 ▾</span></td>
+          <td>${formatLocationPills(row.location)}</td>
+          <td>${row._status.html}</td>
+          <td><span class="chip ${row._fresh.cls}">${row._fresh.label}</span></td>
+          <td class="updated">${fmtDate(row._date)}</td>
+        </tr>
+        <tr class="detail-row" id="detail-${i}" style="display:none;"><td colspan="5"><div class="detail-grid">${detailHtml(row)}</div></td></tr>
+      `).join('');
+
+      document.getElementById('cards').innerHTML = visible.map((row, i) => `
+        <div class="card ${row._fresh.key === 'history' ? 'is-history' : ''}">
+          <div class="card-head">
+            <span class="card-company">${escapeHtml(row.company)}</span>
+            ${row._status.html}
+          </div>
+          <div class="card-meta">
+            ${formatLocationPills(row.location)}
+            <span class="chip ${row._fresh.cls}">${row._fresh.label}</span>
+            <span class="updated">${fmtDate(row._date)}</span>
+          </div>
+          <button class="card-toggle" data-card="${i}" aria-expanded="false">看聯絡方式與備註 ▾</button>
+          <div class="card-detail" id="card-detail-${i}">
+            ${[['聯絡方式', autoLink(row.contact)], ['最多接受職缺數', escapeHtml(row.maxJobs)],
+               ['需要提供的資料', escapeHtml(row.requirements)], ['備註', autoLink(row.notes)]]
+              .map(([label, value]) => `<div class="detail-field"><span class="detail-label">${label}</span><div class="detail-value">${value}</div></div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('tr.row-main').forEach(tr => {
+        const toggle = () => {
+          const detail = document.getElementById('detail-' + tr.dataset.idx);
+          const open = detail.style.display !== 'none';
+          detail.style.display = open ? 'none' : 'table-row';
+          tr.setAttribute('aria-expanded', open ? 'false' : 'true');
+          tr.querySelector('.expand-hint').textContent = open ? '詳情 ▾' : '收起 ▴';
         };
-        table.setFilter(matchFn);
-        filteredData = allData.filter(matchFn);
-      }
-      mobilePage = 0;
-      renderMobileCards();
-    }
-
-    function renderMobileCards() {
-      const container = document.getElementById('mobile-cards');
-      const end = (mobilePage + 1) * MOBILE_PAGE_SIZE;
-      const visibleData = filteredData.slice(0, end);
-
-      let html = '';
-      visibleData.forEach(row => {
-        const hiringBadge = row.hiring && row.hiring.includes('Yes')
-          ? '<span class="status-yes">✓ 持續招人</span>'
-          : row.hiring && row.hiring.includes('No')
-            ? '<span class="status-no">✗ 暫停招募</span>'
-            : '';
-
-        html += `<div class="company-card">`;
-        html += `<div class="card-header">`;
-        html += `<span class="card-company">${escapeHtml(row.company)}</span>`;
-        html += hiringBadge;
-        html += `</div>`;
-
-        if (row.contact && row.contact !== '-') {
-          html += `<div class="card-field"><span class="card-label">聯絡方式</span><span class="card-value">${autoLink(row.contact)}</span></div>`;
-        }
-        if (row.location && row.location !== '-') {
-          html += `<div class="card-field"><span class="card-label">接受地點</span><span class="card-value">${formatLocationPills(row.location)}</span></div>`;
-        }
-        if (row.maxJobs && row.maxJobs !== '-') {
-          html += `<div class="card-field"><span class="card-label">最多職缺數</span><span class="card-value">${escapeHtml(row.maxJobs)}</span></div>`;
-        }
-        if (row.requirements && row.requirements !== '-') {
-          html += `<div class="card-field"><span class="card-label">需要提供的資料</span><span class="card-value">${escapeHtml(row.requirements)}</span></div>`;
-        }
-        if (row.notes && row.notes !== '-') {
-          html += `<div class="card-field"><span class="card-label">備註</span><span class="card-value">${autoLink(row.notes)}</span></div>`;
-        }
-        if (row.timestamp && row.timestamp !== '-') {
-          const d = new Date(row.timestamp);
-          const displayDate = isNaN(d.getTime()) ? escapeHtml(row.timestamp) : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          html += `<div class="card-field" style="margin-top: 0.8rem; border-top: 1px dashed #E2E8F0; padding-top: 0.5rem;"><span class="card-label">最後更新</span><span class="card-value" style="color:#6B7B8D; font-size: 0.8rem;">${displayDate}</span></div>`;
-        }
-
-        html += `</div>`;
+        tr.addEventListener('click', toggle);
+        tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      });
+      document.querySelectorAll('.card-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const detail = document.getElementById('card-detail-' + btn.dataset.card);
+          const open = detail.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.textContent = open ? '收起 ▴' : '看聯絡方式與備註 ▾';
+        });
       });
 
-      if (end < filteredData.length) {
-        html += `<button class="load-more-btn" onclick="loadMoreCards()">載入更多（還有 ${filteredData.length - end} 家）</button>`;
+      const loadMore = document.getElementById('load-more');
+      if (visibleCount < filteredData.length) {
+        loadMore.style.display = 'block';
+        loadMore.textContent = `載入更多（還有 ${filteredData.length - visibleCount} 位）`;
+      } else {
+        loadMore.style.display = 'none';
       }
-
-      container.innerHTML = html;
-
-    }
-
-    function loadMoreCards() {
-      mobilePage++;
-      renderMobileCards();
-    }
-
-    function autoLink(text) {
-      if (!text || text === '-') return '<span style="color:#CBD5E0">-</span>';
-      const escaped = escapeHtml(text);
-      const urlRegex = /(https?:\/\/[^\s,\n<]+)/g;
-      let result = escaped.replace(urlRegex, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#0060B9;text-decoration:none;word-break:break-all;">$1</a>');
-      const emailRegex = /([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g;
-      result = result.replace(emailRegex, '<a href="mailto:$1" style="color:#0060B9;text-decoration:none;">$1</a>');
-      return result;
-    }
-
-    function formatLocationPills(text) {
-      if (!text || text === '-') return '<span style="color:#CBD5E0">-</span>';
-      // Split by common delimiters
-      const parts = text.split(/[,、;；\/]+/).map(s => s.trim()).filter(Boolean);
-      if (parts.length <= 1) return `<span class="location-pill">${escapeHtml(text)}</span>`;
-      return parts.map(p => `<span class="location-pill">${escapeHtml(p)}</span>`).join(' ');
-    }
-
-    const _escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-    function escapeHtml(str) {
-      if (!str) return '';
-      return str.replace(/[&<>"']/g, c => _escapeMap[c]);
     }
 
     function showError() {
@@ -995,11 +500,6 @@
       document.getElementById('error').style.display = 'block';
     }
   </script>
-
-  <footer class="footer">
-    <p>歹晚郎內推互助網絡 · 資料來源為社群各路大神幫忙 · 請求協助時請保持禮貌專業</p>
-    <p style="margin-top:0.4rem;">© 2026 歹晚郎內推互助網絡</p>
-  </footer>
 </body>
 
 </html>

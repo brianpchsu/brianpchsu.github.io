@@ -18,6 +18,14 @@ for row in rows[2:]:
         continue
     rec = {k: (row[i].strip() if i < len(row) and row[i].strip() else "-") for i, k in enumerate(keys)}
     records.append(rec)
+try:
+    with open("referhero/data.json", encoding="utf-8") as f:
+        old = json.load(f)
+    if old.get("records") == records:
+        print("no change, skip write")
+        sys.exit(0)
+except (FileNotFoundError, json.JSONDecodeError):
+    pass
 out = {"updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "count": len(records), "records": records}
 with open("referhero/data.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

@@ -13,6 +13,8 @@
   <meta property="og:description" content="426 位海外台灣人、302 家公司、8 個地區。找內推，或加入成為幫忙的人。">
   <meta property="og:url" content="https://brianhsu.dev/referhero/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://brianhsu.dev/assets/profile_pic.jpg">
+  <meta name="twitter:card" content="summary">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"
     integrity="sha384-D/t0ZMqQW31H3az8ktEiNb39wyKnS82iFY52QPACM+IjKW3jDUhyIgh2PApRqJZs"
     crossorigin="anonymous"></script>
@@ -106,6 +108,9 @@
     .card-detail .detail-field { margin-bottom: 14px; }
     .load-more { display: block; width: calc(100% - 2.5rem); max-width: 1050px; margin: 18px auto 8px; padding: 15px; border: 1.5px solid #D7E1EF; border-radius: 14px; background: #fff; color: #24344D; font-size: 15.5px; font-weight: 650; font-family: inherit; cursor: pointer; }
     .load-more:hover { border-color: #1D6FE0; }
+    .reveal-btn { background: #EBF3FE; color: #1558B0; border: 1px solid #C9DDF7; border-radius: 10px; padding: 7px 14px; font-size: 14px; font-weight: 650; font-family: inherit; cursor: pointer; }
+    .reveal-btn:hover { background: #DCEBFD; }
+    .retry-btn { margin-top: 14px; background: #12233F; color: #fff; border: none; border-radius: 11px; padding: 10px 22px; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .loading, .error, .empty { text-align: center; padding: 3.5rem 1rem; color: #5B6B7F; font-size: 16px; }
     .error { color: #C53030; }
     /* ── Etiquette strip + Footer ── */
@@ -123,6 +128,7 @@
       .table-wrap { display: none !important; }
       .cards { display: block; }
       .toolbar { position: static; }
+      .site-header { position: static; }
       select.filter-select { flex: 1 1 140px; }
       .site-header-inner { gap: .9rem; padding: .65rem 1rem; }
       .site-brand { font-size: .98rem; }
@@ -216,7 +222,7 @@
   </div>
 
   <div class="loading" id="loading">載入志願者名單中…</div>
-  <div class="error" id="error" style="display:none;">⚠️ 無法載入資料，請稍後再試。</div>
+  <div class="error" id="error" style="display:none;">⚠️ 無法載入資料，請稍後再試。<br><button class="retry-btn" id="retry-load">重新載入</button></div>
   <div class="empty" id="empty" style="display:none;">沒有找到符合條件的志願者。換個關鍵字，或清除篩選試試。</div>
 
   <div class="table-wrap" id="table-wrap" style="display:none;">
@@ -280,12 +286,17 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    Papa.parse(CSV_URL, {
+    let loadAttempts = 0;
+    function loadData() {
+      loadAttempts++;
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+      Papa.parse(CSV_URL, {
       download: true,
       skipEmptyLines: true,
       complete: function (results) {
         const rows = results.data;
-        if (!rows || rows.length < 3) { showError(); return; }
+        if (!rows || rows.length < 3) { handleLoadError(); return; }
         const COL_KEYS = ['timestamp', 'company', 'contact', 'maxJobs', 'requirements', 'location', 'notes', 'hiring'];
         allData = rows.slice(2)
           .filter(row => row.some(cell => cell && cell.trim() !== ''))
@@ -305,8 +316,15 @@
           });
         init();
       },
-      error: function () { showError(); }
-    });
+      error: function () { handleLoadError(); }
+      });
+    }
+    function handleLoadError() {
+      if (loadAttempts < 2) { setTimeout(loadData, 2000); return; }
+      showError();
+    }
+    document.getElementById('retry-load').addEventListener('click', () => { loadAttempts = 0; loadData(); });
+    loadData();
 
     function init() {
       document.getElementById('loading').style.display = 'none';
@@ -426,9 +444,13 @@
       render();
     }
 
-    function detailHtml(row) {
+    function contactHtml(row, i) {
+      if (!row.contact || row.contact === '-') return '<span style="color:#B9C6D8">-</span>';
+      return `<button class="reveal-btn" data-reveal="${i}">顯示聯絡方式</button>`;
+    }
+    function detailHtml(row, i) {
       const fields = [
-        ['聯絡方式', autoLink(row.contact)],
+        ['聯絡方式', contactHtml(row, i)],
         ['最多接受職缺數', escapeHtml(row.maxJobs)],
         ['需要提供的資料', escapeHtml(row.requirements)],
         ['備註', autoLink(row.notes)]
@@ -455,7 +477,7 @@
           <td><span class="chip ${row._fresh.cls}">${row._fresh.label}</span></td>
           <td class="updated">${fmtDate(row._date)}</td>
         </tr>
-        <tr class="detail-row" id="detail-${i}" style="display:none;"><td colspan="5"><div class="detail-grid">${detailHtml(row)}</div></td></tr>
+        <tr class="detail-row" id="detail-${i}" style="display:none;"><td colspan="5"><div class="detail-grid">${detailHtml(row, i)}</div></td></tr>
       `).join('');
 
       document.getElementById('cards').innerHTML = visible.map((row, i) => `
@@ -471,7 +493,7 @@
           </div>
           <button class="card-toggle" data-card="${i}" aria-expanded="false">看聯絡方式與備註 ▾</button>
           <div class="card-detail" id="card-detail-${i}">
-            ${[['聯絡方式', autoLink(row.contact)], ['最多接受職缺數', escapeHtml(row.maxJobs)],
+            ${[['聯絡方式', contactHtml(row, i)], ['最多接受職缺數', escapeHtml(row.maxJobs)],
                ['需要提供的資料', escapeHtml(row.requirements)], ['備註', autoLink(row.notes)]]
               .map(([label, value]) => `<div class="detail-field"><span class="detail-label">${label}</span><div class="detail-value">${value}</div></div>`).join('')}
           </div>
@@ -495,6 +517,14 @@
           const open = detail.classList.toggle('open');
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
           btn.textContent = open ? '收起 ▴' : '看聯絡方式與備註 ▾';
+        });
+      });
+
+      document.querySelectorAll('[data-reveal]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const row = filteredData[Number(btn.dataset.reveal)];
+          if (row) btn.outerHTML = autoLink(row.contact);
         });
       });
 

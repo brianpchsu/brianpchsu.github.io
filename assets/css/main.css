@@ -831,3 +831,9 @@ button:focus-visible {
 .index-pill:hover { border-color: #1D6FE0; color: #12233F; }
 .index-pill.active { background: #12233F; border-color: #12233F; color: #fff; }
 .index-count { margin-top: 10px; font-size: 14px; color: #5B6B7F; min-height: 20px; }
+
+.proj-logo { width: 56px; height: 56px; object-fit: contain; display: block; margin-bottom: 12px; }
+.proj-logo-round { border-radius: 50%; object-fit: cover; }
+.proj-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.proj-links a { color: #1D6FE0; font-weight: 600; font-size: 14px; text-decoration: none; }
+.proj-links a:hover { text-decoration: underline; }

@@ -70,7 +70,7 @@
     /* ── Table (desktop) ── */
     .table-wrap { max-width: 1100px; margin: 14px auto 0; padding: 0 1.25rem; }
     table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #E6ECF5; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 22px rgba(15,32,64,.05); }
-    thead th { background: #12233F; color: #fff; text-align: left; font-size: 13.5px; font-weight: 650; padding: 13px 16px; white-space: nowrap; }
+    thead th.sortable { cursor: pointer; user-select: none; } thead th.sortable:hover { background: #1B3358; } .sort-arrow { font-size: 10px; color: #F5C04E; } thead th { background: #12233F; color: #fff; text-align: left; font-size: 13.5px; font-weight: 650; padding: 13px 16px; white-space: nowrap; }
     tbody td { padding: 14px 16px; border-top: 1px solid #EEF2F8; font-size: 15px; vertical-align: middle; }
     tbody tr.row-main { cursor: pointer; }
     tbody tr.row-main:hover { background: #F4F8FE; }
@@ -225,7 +225,7 @@
   <div class="table-wrap" id="table-wrap" style="display:none;">
     <table aria-label="內推志願者名單">
       <thead>
-        <tr><th>公司</th><th>接受地點</th><th>招人狀態</th><th>新鮮度</th><th>最後更新</th></tr>
+        <tr><th class="sortable" data-sort="company">公司 <span class="sort-arrow"></span></th><th class="sortable" data-sort="location">接受地點 <span class="sort-arrow"></span></th><th class="sortable" data-sort="status">招人狀態 <span class="sort-arrow"></span></th><th class="sortable" data-sort="fresh">新鮮度 <span class="sort-arrow"></span></th><th class="sortable" data-sort="date">最後更新 <span class="sort-arrow"></span></th></tr>
       </thead>
       <tbody id="table-body"></tbody>
     </table>
@@ -241,7 +241,7 @@
     const DATA_URL = 'data.json';
     const PAGE_SIZE = 50;
     let allData = [], filteredData = [], visibleCount = PAGE_SIZE;
-    const state = { query: '', status: '', fresh: '', location: '', company: '' };
+    const state = { query: '', status: '', fresh: '', location: '', company: '', sortKey: '', sortDir: 1 };
 
     const _escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     function escapeHtml(str) { return str ? String(str).replace(/[&<>"']/g, c => _escapeMap[c]) : ''; }
@@ -410,6 +410,16 @@
         });
         applyFilters();
       });
+      document.querySelectorAll('th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) state.sortDir *= -1;
+          else { state.sortKey = key; state.sortDir = (key === 'date') ? -1 : 1; }
+          document.querySelectorAll('th.sortable .sort-arrow').forEach(a => a.textContent = '');
+          th.querySelector('.sort-arrow').textContent = state.sortDir === 1 ? '▲' : '▼';
+          applyFilters();
+        });
+      });
       document.getElementById('load-more').addEventListener('click', () => { visibleCount += PAGE_SIZE; render(); });
     }
 
@@ -422,6 +432,19 @@
         if (state.company && (row.company || '').split(/[\s\/,]+/)[0] !== state.company) return false;
         return true;
       });
+      if (state.sortKey) {
+        const statusRank = { yes: 0, unknown: 1, no: 2 };
+        const freshRank = { fresh: 0, stale: 1, history: 2 };
+        const val = row => state.sortKey === 'company' ? (row.company || '').toLowerCase()
+          : state.sortKey === 'location' ? (row.location || '').toLowerCase()
+          : state.sortKey === 'status' ? (statusRank[row._status.key] ?? 1)
+          : state.sortKey === 'fresh' ? (freshRank[row._fresh.key] ?? 1)
+          : (row._date ? row._date.getTime() : 0);
+        filteredData.sort((a, b) => {
+          const va = val(a), vb = val(b);
+          return (va < vb ? -1 : va > vb ? 1 : 0) * state.sortDir;
+        });
+      }
       visibleCount = PAGE_SIZE;
       render();
     }

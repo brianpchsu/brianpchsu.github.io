@@ -4,7 +4,7 @@ layout: null
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hant">
   <title>Brian Hsu 部落格</title>
-  <subtitle>半路出家的矽谷 Staff 工程師：職涯、AI 工程與社群。</subtitle>
+  <subtitle>矽谷科技大廠 Staff 工程師，14 年以上經驗，前工程經理。職涯、AI 工程與社群。</subtitle>
   <link href="{{ site.url }}/zh/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="{{ site.url }}/zh/blog/" rel="alternate" type="text/html"/>
   <updated>{{ site.time | date_to_xmlschema }}</updated>

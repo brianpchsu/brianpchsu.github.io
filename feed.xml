@@ -4,7 +4,7 @@ layout: null
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Brian Hsu Blog</title>
-  <subtitle>Staff Software Engineer in Silicon Valley — career, AI engineering, and community.</subtitle>
+  <subtitle>Staff engineer at a major Silicon Valley tech company, 14+ years in software, former engineering manager. Career, AI engineering, and community.</subtitle>
   <link href="{{ site.url }}/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="{{ site.url }}/blog/" rel="alternate" type="text/html"/>
   <updated>{{ site.time | date_to_xmlschema }}</updated>

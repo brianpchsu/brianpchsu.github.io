@@ -1,0 +1,489 @@
+---
+layout: null
+permalink: /spring-break-final.html
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 春假多家庭旅遊決選企劃書（V3 · 最後四強）</title>
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --accent: #d97706;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+    color: #fff;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.9rem;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 0.25rem auto;
+    max-width: 800px;
+    color: #d8f3dc;
+    font-size: 0.98rem;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .badge {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.65rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .nav-bar a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.84rem;
+    padding: 0.32rem 0.65rem;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .nav-bar a:hover {
+    background: #e6f4ea;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 4rem 1rem;
+  }
+  .section-title {
+    font-size: 1.4rem;
+    color: var(--primary);
+    border-left: 5px solid var(--primary);
+    padding-left: 0.75rem;
+    margin: 2.2rem 0 1rem 0;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .dest-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .dest-header h2 {
+    margin: 0;
+    font-size: 1.32rem;
+    color: var(--primary);
+  }
+  .rating {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.75rem;
+    background: #f1f5f9;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.1rem;
+    font-size: 0.92rem;
+  }
+  .meta-item strong {
+    color: var(--primary);
+    display: block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .hero-visual {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+    border: 1px solid var(--border);
+    background: #0f172a;
+  }
+  .hero-visual svg,
+  .hero-visual img {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+  }
+  .hero-caption {
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0.5rem 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .info-box h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--primary-light);
+    font-size: 1rem;
+  }
+  .info-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.93rem;
+  }
+  .info-box li {
+    margin-bottom: 0.4rem;
+  }
+  .hotel-unified-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.6rem;
+  }
+  .hotel-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hotel-card.chain-card {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+  .brand-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.4rem;
+    width: fit-content;
+  }
+  .tag-resort { background: #e0f2fe; color: #0369a1; }
+  .tag-hyatt { background: #ede9fe; color: #5b21b6; }
+  .tag-marriott { background: #fee2e2; color: #991b1b; }
+  .tag-hilton { background: #dbeafe; color: #1e40af; }
+  .hotel-card .price {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+    margin-top: 0.55rem;
+    width: fit-content;
+  }
+  .yt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.9rem;
+    margin-top: 0.6rem;
+  }
+  .yt-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .yt-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  }
+  .yt-thumb-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #1e293b;
+    overflow: hidden;
+  }
+  .yt-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .yt-play-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+  .yt-body {
+    padding: 0.75rem 0.9rem;
+  }
+  .yt-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+  }
+  .yt-meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .reddit-links {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+  }
+  .reddit-links a {
+    color: #2563eb;
+    text-decoration: none;
+  }
+  .reddit-links a:hover {
+    text-decoration: underline;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1120px;
+    font-size: 0.87rem;
+  }
+  th, td {
+    padding: 0.68rem 0.72rem;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .calc-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .calc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+  }
+  .calc-controls button {
+    padding: 0.45rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .calc-controls button.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  .print-btn {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: #fff !important;
+  }
+  .map-svg {
+    width: 100%;
+    max-width: 920px;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f0f9ff;
+  }
+  .note-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+  }
+  @media print {
+    .nav-bar, .calc-controls { display: none; }
+    .card { break-inside: avoid; box-shadow: none; }
+  }
+</style><style>
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid var(--border);padding:.55rem .6rem;text-align:left;vertical-align:top}
+th{background:#e6f4ea;color:var(--primary)}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.total td{background:#fef9ec;font-weight:700}
+.tbl-wrap{overflow-x:auto}
+.note{background:#f1f5f9;border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+.dest-img{width:100%;height:260px;object-fit:cover;border-radius:10px;margin-bottom:1rem}
+small{color:var(--muted)}
+</style></head><body>
+<header><h1>2027 春假多家庭旅遊決選企劃書（V3）</h1>
+<p>第一輪投票後剩最後四個目的地：1. Joshua Tree、2. Pinnacles + Carmel、5. Phoenix + Sedona、6. Las Vegas。本版以 2026-12-20 即時查價重算，每個目的地分平價／中價／高價三級，逐項拆解。</p>
+<div class="badge-bar"><span class="badge">📅 2027-03-13（六）至 03-17（三）· 5 天 4 夜</span><span class="badge">👨‍👩‍👧‍👦 基準：一家四口（2 大 + 9 歲、6 歲）</span><span class="badge">✈️ 去程 9–12 點／回程 14–17 點直飛</span></div></header>
+<nav class="nav-bar"><a href="#basis">估算基準</a><a href="#jt">1. Joshua Tree</a><a href="#pin">2. Pinnacles</a><a href="#phx">5. Phoenix</a><a href="#lv">6. Las Vegas</a><a href="#family3">2 大 1 小換算</a><a href="#verdict">推薦排序</a></nav>
+<div class="container">
+<h2 class="section-title" id="basis">一、估算基準（每一項怎麼來的）</h2>
+<div class="card">
+<ul>
+<li><strong>人數</strong>：2 大人 + 2 小孩（出發時 9 歲、6 歲）。機票小孩與大人同價；旅館 1 間房 2 Queen Beds（例外有註明）。</li>
+<li><strong>機票</strong>：4 張票 + 2 件托運 + 2 件 carry-on 的含行李總價，2026-12-20 晚即時查價，會浮動。</li>
+<li><strong>旅館</strong>：4 晚含稅費總價，同日查價；resort fee 是否已含在各表註明。</li>
+<li><strong>門票</strong>：該目的地「基本行程」的牌價加總（明細在各目的地段落），加購體驗另外列。</li>
+<li><strong>租車</strong>：規劃估計約 $350／4 天（尚未即時查價）；<strong>餐飲</strong>：估計 $175／天 × 4 天 = $700。</li>
+<li><strong>自駕油資</strong>：油價 $5.00/gal、家庭 SUV 25 MPG，即 $0.20/英里，里程含往返＋當地移動。</li>
+<li><strong>Tesla 超充</strong>：Model Y 約 0.28 kWh/英里，加州 Supercharger 白天約 $0.50–0.71/kWh、離峰約 $0.33–0.49/kWh，以混合約 $0.50/kWh 估算，即約 <strong>$0.14/英里</strong>（出發與返家在家充電會再便宜一些）。</li>
+</ul>
+<div class="note">成本結構：機票＋旅館占總預算約 75–85%，景點門票通常不到 5%。選級距本質上是決定「飯店本身要不要當景點玩」，交通與門票不隨級距改變。</div>
+</div>
+
+<h2 class="section-title" id="jt">二、1. Joshua Tree（自駕或搭機）</h2>
+<div class="card">
+<div style="background:linear-gradient(135deg,#1b4332,#2d6a4f);color:#fff;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;font-size:1.25rem;font-weight:700">Joshua Tree National Park</div>
+<p>三月乾燥晴朗（日 66–74°F），巨石與仙人掌步道適合 6 歲與 9 歲，下午回 Palm Springs 玩溫水泳池。Fremont 自駕單程 477 英里、純開車約 6 小時 55 分（加休息約 7.5–8 小時）；搭 Alaska 直飛 PSP 單程約 1 小時 40 分。基地飯店到公園西口單程約 57 分鐘、到 Living Desert 動物園約 13 分鐘。</p>
+<div class="tbl-wrap"><table><tr><th>級距</th><th>住哪裡／玩什麼</th><th class="num">交通</th><th class="num">旅館 4 晚</th><th class="num">門票</th><th class="num">租車</th><th class="num">餐飲（估）</th><th class="num">總預算</th></tr><tr><td><strong>平價版</strong></td><td><strong>Best Western Plus Las Brisas（Palm Springs，含早餐，評分 9.0）</strong><br>自駕去程一整天；公園全日（Cholla 仙人掌園、Barker Dam、Keys View）＋ Living Desert 動物園半日＋市區泳池</td><td class="num">自駕油資約 $220／Tesla 超充約 $154<br>$220</td><td class="num">$1,262</td><td class="num">$190</td><td class="num">—</td><td class="num">$700</td><td class="num"><strong>$2,372</strong></td></tr><tr><td><strong>中價版</strong></td><td><strong>Omni Rancho Las Palmas Resort & Spa</strong><br>搭機省兩天；Splashtopia 滑水道＋漂漂河留一整天飯店日，大人 Spa 輪班，公園與動物園各一天</td><td class="num">Alaska 機票含行李<br>$1,107</td><td class="num">$2,078</td><td class="num">$190</td><td class="num">$350</td><td class="num">$700</td><td class="num"><strong>$4,425</strong></td></tr><tr><td><strong>高價版</strong></td><td><strong>Grand Hyatt Indian Wells Resort & Villas</strong><br>大型滑水道＋漂漂河，玩法同中價版，溢價買品牌與房間品質</td><td class="num">Alaska 機票含行李<br>$1,107</td><td class="num">$2,915</td><td class="num">$190</td><td class="num">$350</td><td class="num">$700</td><td class="num"><strong>$5,262</strong></td></tr></table></div>
+<p><strong>門票明細（$190）</strong>：Joshua Tree 國家公園一車 $30（7 天有效）＋ The Living Desert Zoo 一家四口約 $160（大人 $44.95、小孩 $34.95）。<br>
+<strong>加購</strong>：Palm Springs Aerial Tramway 一家四口約 $131（含停車）。<br>
+<strong>變體</strong>：平價版改搭機（Best Western + Alaska）總預算約 $3,259，省兩天開車、多花約 $890。Tesla 自駕平價版總預算約 $2,306。</p>
+</div>
+
+<h2 class="section-title" id="pin">三、2. Pinnacles + Carmel（純自駕）</h2>
+<div class="card">
+<div style="background:linear-gradient(135deg,#1b4332,#2d6a4f);color:#fff;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;font-size:1.25rem;font-weight:700">Pinnacles National Park</div>
+<p>離家最近：Fremont 到 Monterey 單程 88 英里、約 1 小時 25 分。公園玩一天（Monterey 出發單程 66 分鐘），其餘享受 Carmel／Monterey 海岸。三月海邊偏涼（日 60–72°F），戲水期待放低，強項是最輕鬆、隨時可調整。</p>
+<div class="tbl-wrap"><table><tr><th>級距</th><th>住哪裡／玩什麼</th><th class="num">交通</th><th class="num">旅館 4 晚</th><th class="num">門票</th><th class="num">租車</th><th class="num">餐飲（估）</th><th class="num">總預算</th></tr><tr><td><strong>平價版</strong></td><td><strong>Fairfield Inn & Suites Hollister（含早餐）</strong><br>住公園東口門戶，公園玩 1–1.5 天（Bench Trail、看加州神鷲）；去 Monterey 海邊單程約 1 小時</td><td class="num">自駕油資約 $60／Tesla 超充約 $42<br>$60</td><td class="num">$707</td><td class="num">$272</td><td class="num">—</td><td class="num">$700</td><td class="num"><strong>$1,739</strong></td></tr><tr><td><strong>中價版</strong></td><td><strong>Monterey Marriott（漁人碼頭旁，可免費取消）</strong><br>住 Monterey 本地：水族館、Carmel 小鎮、17-Mile Drive 都在短程內，公園去一天（單程 66 分鐘）</td><td class="num">自駕油資約 $60／Tesla 超充約 $42<br>$60</td><td class="num">$1,420</td><td class="num">$272</td><td class="num">—</td><td class="num">$700</td><td class="num"><strong>$2,452</strong></td></tr><tr><td><strong>高價版</strong></td><td><strong>Monterey Plaza Hotel & Spa（海景）</strong><br>正面海灣、步行到水族館與罐頭廠街，大人海景 Spa；玩法同中價版</td><td class="num">自駕油資約 $60／Tesla 超充約 $42<br>$60</td><td class="num">$1,542</td><td class="num">$272</td><td class="num">—</td><td class="num">$700</td><td class="num"><strong>$2,574</strong></td></tr></table></div>
+<p><strong>門票明細（約 $272）</strong>：Monterey Bay Aquarium 一家四口 $230（大人 $65、小孩 $50，需線上訂時段票）＋ 17-Mile Drive 一車 $12.50 ＋ Pinnacles 國家公園一車約 $30。<br>
+<strong>說明</strong>：這個目的地升級買的是位置（少開車）不是設施；Carmel Valley Ranch 查價 $4,743 為離群值，不列入。</p>
+</div>
+
+<h2 class="section-title" id="phx">四、5. Phoenix + Sedona（搭機）</h2>
+<div class="card">
+<div style="background:linear-gradient(135deg,#1b4332,#2d6a4f);color:#fff;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;font-size:1.25rem;font-weight:700">Phoenix + Sedona</div>
+<p>Phoenix 谷地三月日均溫 75–78°F，戲水條件四組最好；住 Scottsdale 度假村，Sedona 紅岩一日遊單程 1 小時 51 分，是全場最長的景點車程，對 6 歲較吃力。自駕單程 748 英里、約 10 小時 50 分，5 天 4 夜不建議。</p>
+<div class="tbl-wrap"><table><tr><th>級距</th><th>住哪裡／玩什麼</th><th class="num">交通</th><th class="num">旅館 4 晚</th><th class="num">門票</th><th class="num">租車</th><th class="num">餐飲（估）</th><th class="num">總預算</th></tr><tr><td><strong>平價版</strong></td><td><strong>Element by Marriott Scottsdale（含早餐，評分 9.4）</strong><br>Sedona 紅岩一日遊（單程 1 小時 51 分）＋ Desert Botanical Garden ＋ Out of Africa 野生動物園；飯店以睡覺早餐為主</td><td class="num">American 機票含行李<br>$1,387</td><td class="num">$1,439</td><td class="num">$258</td><td class="num">$350</td><td class="num">$700</td><td class="num"><strong>$4,134</strong></td></tr><tr><td><strong>中價版</strong></td><td><strong>Grand Hyatt Scottsdale Resort</strong><br>多座泳池＋三層樓滑水道＋沙灘區，留一整天飯店日；Sedona 與市區景點各一天</td><td class="num">American 機票含行李<br>$1,387</td><td class="num">$2,498</td><td class="num">$258</td><td class="num">$350</td><td class="num">$700</td><td class="num"><strong>$5,193</strong></td></tr><tr><td><strong>高價版</strong></td><td><strong>The Westin Kierland Resort & Spa</strong><br>大型漂漂河＋滑水道＋親子活動中心，周邊餐飲購物便利；玩法同中價版</td><td class="num">American 機票含行李<br>$1,387</td><td class="num">$3,322</td><td class="num">$258</td><td class="num">$350</td><td class="num">$700</td><td class="num"><strong>$6,017</strong></td></tr></table></div>
+<div class="note"><strong>為什麼 Phoenix 這週住宿最貴？（成本結構補充）</strong>
+<ul style="margin:.4rem 0 .2rem 1.1rem">
+<li><strong>MLB 春訓（Cactus League）</strong>：2027 年 2/19–3/23，15 支大聯盟球隊在 Phoenix 地區 10 座球場打 229 場；Scottsdale 本地兩座球場，含舊金山巨人隊主場，灣區球迷也飛來住 Scottsdale。3/13–17 正值春訓最熱的尾段。</li>
+<li><strong>全年旺季峰值</strong>：三月是 Phoenix/Scottsdale 天氣最好的月份（約 75–78°F），度假村常見 $400–600+/晚；夏天同房型只要 $120–160。</li>
+<li><strong>需求疊加</strong>：春假家庭客＋高爾夫客群同時進場；抵達週末 3/12–14 另有 NASCAR 在 Phoenix Raceway。</li>
+<li><strong>與其他目的地對比</strong>：Las Vegas 也有春假需求，但房間供給量巨大、價格被稀釋；Palm Springs 也是旺季，但沒有春訓這種一整個月的需求引擎。Phoenix 貴是結構性的——這趟日期正好撞上它一年中最貴的五週。</li>
+<li><strong>變數</strong>：MLB 自 2026 年 12 月處於 lockout（勞資停賽），2027 春訓能否如期開打未定；若取消或延期，Scottsdale 房價可能鬆動。選 Phoenix 的話建議訂可免費取消房型，屆時重訂。</li>
+</ul></div>
+<p><strong>門票明細（約 $258）</strong>：Desert Botanical Garden 一家四口約 $96（大人 $32.95 起、小孩 $14.95 起）＋ Out of Africa 野生動物園約 $142（大人 $42.95、小孩 $27.95）＋ Montezuma Castle 懸崖屋 $20（大人 $10、小孩免費）；Sedona 步道（Bell Rock Pathway 等）免費。<br>
+<strong>加購</strong>：Pink Jeep 紅岩越野一家四口 $640（大人 $165、小孩 $155）——這個目的地唯一的大額加購，加了總預算直接跳一級；Canyon Lake 遊船一家四口約 $112、Goldfield Ghost Town 逛街免費（小火車等另計）。Phoenix Zoo 一家四口約 $156，可與 Out of Africa 二選一。</p>
+</div>
+
+<h2 class="section-title" id="lv">五、6. Las Vegas（搭機）</h2>
+<div class="card">
+<div style="background:linear-gradient(135deg,#1b4332,#2d6a4f);color:#fff;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;font-size:1.25rem;font-weight:700">Las Vegas + Valley of Fire</div>
+<p>白天自然景點、下午度假村泳池與秀。住 Summerlin 的 Red Rock 距紅岩峽谷 12 分鐘、火焰谷 63 分鐘，是四組裡景點密度最高、每天車程最可控的。自駕單程 551 英里、約 7 小時 56 分，但機票便宜，自駕不划算。</p>
+<div class="tbl-wrap"><table><tr><th>級距</th><th>住哪裡／玩什麼</th><th class="num">交通</th><th class="num">旅館 4 晚</th><th class="num">門票</th><th class="num">租車</th><th class="num">餐飲（估）</th><th class="num">總預算</th></tr><tr><td><strong>平價版</strong></td><td><strong>Rio Hotel & Casino（2 Queen，resort fee 另加）</strong><br>紅岩峽谷＋火焰谷兩個自然日，門票全家只要 $37；晚上可加購看秀</td><td class="num">Southwest 機票含行李<br>$1,066</td><td class="num">$633</td><td class="num">$37</td><td class="num">$350</td><td class="num">$700</td><td class="num"><strong>$2,786</strong></td></tr><tr><td><strong>中價版</strong></td><td><strong>Red Rock Casino Resort & Spa（Summerlin，含 resort fee，可免費取消）</strong><br>距紅岩峽谷 12 分鐘、火焰谷 63 分鐘；溫水泳池＋保齡球＋電影院，遠離賭場煙味</td><td class="num">Southwest 機票含行李<br>$1,066</td><td class="num">$1,739</td><td class="num">$37</td><td class="num">$350</td><td class="num">$700</td><td class="num"><strong>$3,892</strong></td></tr><tr><td><strong>高價版</strong></td><td><strong>Mandalay Bay（Strip 南端，resort fee 可能另加）</strong><br>真沙沙灘造浪池＋漂漂河，館內鯊魚礁水族館；自然景點車程比 Summerlin 長一些</td><td class="num">Southwest 機票含行李<br>$1,066</td><td class="num">$2,168</td><td class="num">$37</td><td class="num">$350</td><td class="num">$700</td><td class="num"><strong>$4,321</strong></td></tr></table></div>
+<p><strong>門票明細（$37）</strong>：Red Rock Canyon 一車 $20 ＋ 時段預約費 $2（10 月至 5 月進 Scenic Drive 須先在 Recreation.gov 預約）＋ Valley of Fire 一車 $15。Hoover Dam、Seven Magic Mountains 免費或僅停車費。<br>
+<strong>加購</strong>：太陽馬戲團 Mystère 一家四口 $308 起、Sphere 電影 $416 起、Shark Reef 水族館與 Discovery Children's Museum 另計。</p>
+</div>
+
+<h2 class="section-title" id="family3">六、一家三口（2 大 1 小）怎麼推估</h2>
+<div class="card">
+<p>旅館房型不變（還是 2 Queen），所以只少三樣：<strong>1 張機票、1 個小孩的門票、1 人餐飲（約 $175）</strong>。有些飯店按人頭收加人費，少一個小孩可能再少 $0–150。自駕方案沒有機票可少，只少門票與餐飲。</p>
+<div class="tbl-wrap"><table>
+<tr><th>目的地</th><th class="num">少 1 張機票</th><th class="num">少 1 小孩門票</th><th class="num">少餐飲</th><th class="num">旅館可能少</th><th class="num">總共約少</th></tr>
+<tr><td>1. Joshua Tree（搭機）</td><td class="num">$232</td><td class="num">$35</td><td class="num">$175</td><td class="num">$0–150</td><td class="num"><strong>$440–590</strong></td></tr>
+<tr><td>1. Joshua Tree（自駕）</td><td class="num">—</td><td class="num">$35</td><td class="num">$175</td><td class="num">$0–150</td><td class="num"><strong>$210–360</strong></td></tr>
+<tr><td>2. Pinnacles（自駕）</td><td class="num">—</td><td class="num">$50</td><td class="num">$175</td><td class="num">$0–150</td><td class="num"><strong>$225–375</strong></td></tr>
+<tr><td>5. Phoenix（搭機）</td><td class="num">$297</td><td class="num">約 $43</td><td class="num">$175</td><td class="num">$0–150</td><td class="num"><strong>$515–665</strong></td></tr>
+<tr><td>6. Las Vegas（搭機）</td><td class="num">$221</td><td class="num">$0（門票按車計）</td><td class="num">$175</td><td class="num">$0–150</td><td class="num"><strong>$396–546</strong></td></tr>
+</table></div>
+<p><small>行李假設不變（2 件托運＋2 件 carry-on 掛在兩位大人名下）。若加購看秀或 Pink Jeep，2 大 1 小再少一張體驗票（$77–165）。</small></p>
+</div>
+
+<h2 class="section-title" id="verdict">七、推薦排序與投票建議</h2>
+<div class="card">
+<ol>
+<li><strong>6. Las Vegas 中價版（Red Rock，總預算約 $3,892）</strong>——景點最近、度假村價格最合理、數字最確定，唯一不用取捨的選項。</li>
+<li><strong>1. Joshua Tree</strong>——自然體驗最強；自駕平價版總預算約 $2,372，跟 Pinnacles 中價版同級，是 CP 值黑馬，代價是兩天移動日。</li>
+<li><strong>2. Pinnacles 中價版（約 $2,452）</strong>——最輕鬆最便宜，但三月戲水與天氣是硬傷。</li>
+<li><strong>5. Phoenix</strong>——不是不好玩，是這週住宿最貴、Sedona 車程最長；除非有人非 Sedona 不可。</li>
+</ol>
+<div class="warn">價格為 2026-12-20 晚查價快照，會浮動；租車與餐飲為規劃估計。訂房前請確認 2 Queen 房型、resort fee 是否已含、取消政策。</div>
+</div>
+</div></body></html>
